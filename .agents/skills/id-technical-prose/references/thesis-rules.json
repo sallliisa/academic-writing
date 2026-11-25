@@ -1,0 +1,59 @@
+{
+  "no_semicolons": true,
+  "memperoleh_max_per_file": 8,
+  "memperoleh_max_per_1000_words": 4.0,
+  "errors": [
+    {
+      "id": "thesis-paket-konteks",
+      "pattern": "\\bpaket konteks\\b",
+      "message": "Use 'konteks bisnis' instead of 'paket konteks'."
+    },
+    {
+      "id": "thesis-kondisi-konteks",
+      "pattern": "\\bkondisi konteks\\b(?!\\s+bisnis)",
+      "message": "Avoid shorthand 'kondisi konteks'; write 'kondisi dengan dan tanpa konteks bisnis' or 'kondisi konteks bisnis'."
+    },
+    {
+      "id": "thesis-kelompok-analisis",
+      "pattern": "\\bkelompok analisis\\b",
+      "message": "Avoid ambiguous label 'kelompok analisis'; name the topic or use 'kelompok tugas'."
+    },
+    {
+      "id": "thesis-spm-satu-kegiatan",
+      "pattern": "\\bSPM/SLA satu kegiatan\\b",
+      "message": "Calque: use 'SPM/SLA per laporan'."
+    },
+    {
+      "id": "thesis-skema-public",
+      "pattern": "\\bskema public\\b",
+      "message": "Ambiguous: use 'skema HKA TROM' instead of 'skema public'."
+    },
+    {
+      "id": "thesis-sampel",
+      "pattern": "\\bsampel\\b",
+      "message": "Use 'data' or 'data durasi' instead of 'sampel' in this thesis."
+    },
+    {
+      "id": "thesis-evaluasi-otomatis",
+      "pattern": "\\bevaluasi otomatis\\b",
+      "message": "Use 'evaluasi' instead of 'evaluasi otomatis'."
+    }
+  ],
+  "warnings": [
+    {
+      "id": "thesis-kondisi-konteks-bisnis",
+      "pattern": "\\bkondisi konteks bisnis\\b",
+      "message": "Check whether 'kondisi dengan dan tanpa konteks bisnis' or 'kondisi pengujian' reads more clearly than 'kondisi konteks bisnis'."
+    },
+    {
+      "id": "thesis-ringkasan-label",
+      "pattern": "\\bdua ringkasan\\b|\\bringkasan menurut\\b",
+      "message": "Check whether 'ringkasan' is an invented label for a Bab 4 table rather than the analysis process."
+    },
+    {
+      "id": "thesis-antar-periode-split",
+      "pattern": "\\bantar periode\\b",
+      "message": "Per KBBI/EYD V, 'antarperiode' is written closed (no space)."
+    }
+  ]
+}

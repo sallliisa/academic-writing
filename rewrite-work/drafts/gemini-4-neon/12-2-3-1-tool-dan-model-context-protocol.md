@@ -1,0 +1,7 @@
+### 2.3.1. Tool dan Model Context Protocol
+
+Tool adalah fungsi yang dapat dipanggil agen, misalnya untuk membaca skema atau mengambil data, dengan deskripsi yang menjelaskan fungsi, parameter input, serta output yang dikembalikan (Anthropic, 2025). Perancangan tool perlu diselaraskan dengan tugas agen dan memberi batas fungsi yang mudah dibedakan pada setiap tool, karena fungsi yang saling tumpang tindih pada beberapa tool dapat menyulitkan pemilihan tool yang tepat. Selain itu, penggunaan tool perlu diuji pada tugas yang relevan (Anthropic, 2025).
+
+Pada akses basis data, daftar tabel dan view membantu agen memilih sumber data, skema menjelaskan kolom serta hubungan antartabel, dan nilai untuk analisis berasal dari pembacaan data. Sebagai contoh, BridgeScope menyediakan fungsi untuk mengambil skema sekaligus menjalankan query pembacaan data (Weng dkk., 2026). Untuk basis data yang memiliki banyak objek, BridgeScope memungkinkan agen mengambil nama tabel dan view terlebih dahulu, lalu meminta detail objek yang diperlukan secara terpisah (Weng dkk., 2026).
+
+Untuk menghubungkan aplikasi yang menjalankan agen dengan server penyedia tool dan sumber informasi, digunakan Model Context Protocol (MCP) (Model Context Protocol, 2026). Di dalam MCP, host mengelola interaksi dengan model beserta konteks percakapan, sedangkan client di dalam host menangani komunikasi dengan server. Setiap client terhubung ke satu server, sementara satu host dapat menjalankan beberapa client (Model Context Protocol, 2026).

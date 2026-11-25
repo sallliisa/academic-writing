@@ -1,0 +1,5 @@
+### 2.6.1. Struktur dan Isi Konteks Bisnis
+
+Dokumen konteks bisnis dapat menjelaskan makna setiap baris data, hubungan antartabel, satuan, serta arti nilai status. Istilah di dalamnya harus dijaga tetap konsisten agar objek atau proses yang sama tidak dijelaskan dengan makna berbeda (Gruber, 1993). Selain itu, jenis pertanyaan yang ditargetkan menentukan istilah dan hubungan apa saja yang perlu dijelaskan, dengan tingkat rincian yang memadai agar pertanyaan tersebut dapat dijawab (Noy dan McGuinness, 2001).
+
+Pada penelitian ini, dokumen konteks bisnis menjelaskan cara memilih data, hubungan antartabel, serta ketentuan perhitungan sesuai aturan HKA TROM. Aturan perhitungan tersebut menjelaskan, misalnya, penanganan nilai null dan jumlah hari yang dipakai untuk rata-rata harian. Sebagai contoh, rata-rata harian volume kendaraan dapat berbeda bergantung pada apakah total volume dibagi dengan seluruh hari kalender atau hanya hari yang memuat data. Dokumen konteks bisnis juga perlu memperjelas kapan suatu batas atau syarat berlaku. Seluruh penjelasan tersebut dalam penelitian ini dikelompokkan berdasarkan topik analisis.

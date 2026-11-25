@@ -1,0 +1,815 @@
+{
+  "source": "/Users/gamer/Documents/school/writing-workflow/my_thesis.md",
+  "line_ending": "lf",
+  "trailing_newline": true,
+  "sections": [
+    {
+      "index": 1,
+      "slug": "01-bab-i-pendahuluan",
+      "level": 1,
+      "heading": "# BAB I PENDAHULUAN",
+      "title": "BAB I PENDAHULUAN",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 19
+    },
+    {
+      "index": 2,
+      "slug": "02-1-1-latar-belakang",
+      "level": 2,
+      "heading": "## 1.1. Latar Belakang",
+      "title": "1.1. Latar Belakang",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 450
+    },
+    {
+      "index": 3,
+      "slug": "03-1-2-rumusan-masalah",
+      "level": 2,
+      "heading": "## 1.2. Rumusan Masalah",
+      "title": "1.2. Rumusan Masalah",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 52
+    },
+    {
+      "index": 4,
+      "slug": "04-1-3-tujuan-penelitian",
+      "level": 2,
+      "heading": "## 1.3. Tujuan Penelitian",
+      "title": "1.3. Tujuan Penelitian",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 51
+    },
+    {
+      "index": 5,
+      "slug": "05-1-4-manfaat-penelitian",
+      "level": 2,
+      "heading": "## 1.4. Manfaat Penelitian",
+      "title": "1.4. Manfaat Penelitian",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 57
+    },
+    {
+      "index": 6,
+      "slug": "06-1-5-batasan-penelitian",
+      "level": 2,
+      "heading": "## 1.5. Batasan Penelitian",
+      "title": "1.5. Batasan Penelitian",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 156
+    },
+    {
+      "index": 7,
+      "slug": "07-1-6-sistematika-penulisan",
+      "level": 2,
+      "heading": "## 1.6. Sistematika Penulisan",
+      "title": "1.6. Sistematika Penulisan",
+      "kind": "prose",
+      "frozen_ids": [
+        "box-07-1-6-sistematika-p"
+      ],
+      "prose_words": 12
+    },
+    {
+      "index": 8,
+      "slug": "08-bab-ii-tinjauan-pustaka",
+      "level": 1,
+      "heading": "# BAB II TINJAUAN PUSTAKA",
+      "title": "BAB II TINJAUAN PUSTAKA",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 37
+    },
+    {
+      "index": 9,
+      "slug": "09-2-1-state-of-the-art",
+      "level": 2,
+      "heading": "## 2.1. State-of-the-art",
+      "title": "2.1. State-of-the-art",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-2-1"
+      ],
+      "prose_words": 391
+    },
+    {
+      "index": 10,
+      "slug": "10-2-2-business-intelligence",
+      "level": 2,
+      "heading": "## 2.2. Business Intelligence",
+      "title": "2.2. Business Intelligence",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 109
+    },
+    {
+      "index": 11,
+      "slug": "11-2-3-agen-berbasis-kecerdasan-buatan",
+      "level": 2,
+      "heading": "## 2.3. Agen Berbasis Kecerdasan Buatan",
+      "title": "2.3. Agen Berbasis Kecerdasan Buatan",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 151
+    },
+    {
+      "index": 12,
+      "slug": "12-2-3-1-tool-dan-model-context-protocol",
+      "level": 3,
+      "heading": "### 2.3.1. Tool dan Model Context Protocol",
+      "title": "2.3.1. Tool dan Model Context Protocol",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 184
+    },
+    {
+      "index": 13,
+      "slug": "13-2-4-agentic-business-intelligence",
+      "level": 2,
+      "heading": "## 2.4. Agentic Business Intelligence",
+      "title": "2.4. Agentic Business Intelligence",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 189
+    },
+    {
+      "index": 14,
+      "slug": "14-2-5-analisis-data-melalui-bahasa-alami",
+      "level": 2,
+      "heading": "## 2.5. Analisis Data melalui Bahasa Alami",
+      "title": "2.5. Analisis Data melalui Bahasa Alami",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 148
+    },
+    {
+      "index": 15,
+      "slug": "15-2-6-prompt-dan-konteks-bisnis",
+      "level": 2,
+      "heading": "## 2.6. Prompt dan Konteks Bisnis",
+      "title": "2.6. Prompt dan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 99
+    },
+    {
+      "index": 16,
+      "slug": "16-2-6-1-struktur-dan-isi-konteks-bisnis",
+      "level": 3,
+      "heading": "### 2.6.1. Struktur dan Isi Konteks Bisnis",
+      "title": "2.6.1. Struktur dan Isi Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 143
+    },
+    {
+      "index": 17,
+      "slug": "17-2-6-2-skills",
+      "level": 3,
+      "heading": "### 2.6.2. *Skills*",
+      "title": "2.6.2. *Skills*",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 78
+    },
+    {
+      "index": 18,
+      "slug": "18-2-7-large-language-models",
+      "level": 2,
+      "heading": "## 2.7. Large Language Models",
+      "title": "2.7. Large Language Models",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-2-2"
+      ],
+      "prose_words": 193
+    },
+    {
+      "index": 19,
+      "slug": "19-2-7-1-muse-spark-1-3",
+      "level": 3,
+      "heading": "### 2.7.1. Muse Spark 1.3",
+      "title": "2.7.1. Muse Spark 1.3",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 70
+    },
+    {
+      "index": 20,
+      "slug": "20-2-7-2-deepseek-v4-flash",
+      "level": 3,
+      "heading": "### 2.7.2. DeepSeek v4 Flash",
+      "title": "2.7.2. DeepSeek v4 Flash",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 27
+    },
+    {
+      "index": 21,
+      "slug": "21-2-8-evaluasi-hasil-analisis",
+      "level": 2,
+      "heading": "## 2.8. Evaluasi Hasil Analisis",
+      "title": "2.8. Evaluasi Hasil Analisis",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 78
+    },
+    {
+      "index": 22,
+      "slug": "22-2-8-1-kesesuaian-struktur-dan-nilai-jawaban",
+      "level": 3,
+      "heading": "### 2.8.1. Kesesuaian Struktur dan Nilai Jawaban",
+      "title": "2.8.1. Kesesuaian Struktur dan Nilai Jawaban",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 97
+    },
+    {
+      "index": 23,
+      "slug": "23-2-8-2-tingkat-keberhasilan",
+      "level": 3,
+      "heading": "### 2.8.2. Tingkat Keberhasilan",
+      "title": "2.8.2. Tingkat Keberhasilan",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 30
+    },
+    {
+      "index": 24,
+      "slug": "24-2-8-3-konsistensi-hasil-pengulangan",
+      "level": 3,
+      "heading": "### 2.8.3. Konsistensi Hasil Pengulangan",
+      "title": "2.8.3. Konsistensi Hasil Pengulangan",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 73
+    },
+    {
+      "index": 25,
+      "slug": "25-bab-iii-metodologi-penelitian",
+      "level": 1,
+      "heading": "# BAB III METODOLOGI PENELITIAN",
+      "title": "BAB III METODOLOGI PENELITIAN",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 33
+    },
+    {
+      "index": 26,
+      "slug": "26-3-1-gambaran-umum-penelitian",
+      "level": 2,
+      "heading": "## 3.1. Gambaran Umum Penelitian",
+      "title": "3.1. Gambaran Umum Penelitian",
+      "kind": "prose",
+      "frozen_ids": [
+        "gambar-3-1",
+        "tabel-3-1"
+      ],
+      "prose_words": 253
+    },
+    {
+      "index": 27,
+      "slug": "27-3-2-data-penelitian",
+      "level": 2,
+      "heading": "## 3.2. Data Penelitian",
+      "title": "3.2. Data Penelitian",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 20
+    },
+    {
+      "index": 28,
+      "slug": "28-3-2-1-sumber-dan-cakupan-data",
+      "level": 3,
+      "heading": "### 3.2.1. Sumber dan Cakupan Data",
+      "title": "3.2.1. Sumber dan Cakupan Data",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-3-2"
+      ],
+      "prose_words": 156
+    },
+    {
+      "index": 29,
+      "slug": "29-3-2-2-pemilihan-kasus-uji",
+      "level": 3,
+      "heading": "### 3.2.2. Pemilihan Kasus Uji",
+      "title": "3.2.2. Pemilihan Kasus Uji",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-3-3"
+      ],
+      "prose_words": 554
+    },
+    {
+      "index": 30,
+      "slug": "30-3-2-3-penyusunan-expected-result",
+      "level": 3,
+      "heading": "### 3.2.3. Penyusunan Expected Result",
+      "title": "3.2.3. Penyusunan Expected Result",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-3-4",
+        "tabel-3-5",
+        "eq-30-3-2-3-penyusunan-",
+        "eq-30-3-2-3-penyusunan--2"
+      ],
+      "prose_words": 237
+    },
+    {
+      "index": 31,
+      "slug": "31-3-3-penyusunan-prompt-dan-konteks-bisnis",
+      "level": 2,
+      "heading": "## 3.3. Penyusunan Prompt dan Konteks Bisnis",
+      "title": "3.3. Penyusunan Prompt dan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "box-31-3-3-penyusunan-pr"
+      ],
+      "prose_words": 70
+    },
+    {
+      "index": 32,
+      "slug": "32-3-3-1-pertanyaan-dan-format-jawaban",
+      "level": 3,
+      "heading": "### 3.3.1. Pertanyaan dan Format Jawaban",
+      "title": "3.3.1. Pertanyaan dan Format Jawaban",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-3-6"
+      ],
+      "prose_words": 82
+    },
+    {
+      "index": 33,
+      "slug": "33-3-3-2-konteks-bisnis",
+      "level": 3,
+      "heading": "### 3.3.2. Konteks Bisnis",
+      "title": "3.3.2. Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-3-7",
+        "box-33-3-3-2-konteks-bis"
+      ],
+      "prose_words": 97
+    },
+    {
+      "index": 34,
+      "slug": "34-3-4-generasi-jawaban-oleh-llm",
+      "level": 2,
+      "heading": "## 3.4. Generasi Jawaban oleh LLM",
+      "title": "3.4. Generasi Jawaban oleh LLM",
+      "kind": "heading_only",
+      "frozen_ids": [],
+      "prose_words": 0
+    },
+    {
+      "index": 35,
+      "slug": "35-3-4-1-model-dan-lingkungan-pengujian",
+      "level": 3,
+      "heading": "### 3.4.1. Model dan Lingkungan Pengujian",
+      "title": "3.4.1. Model dan Lingkungan Pengujian",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-3-8",
+        "gambar-3-2"
+      ],
+      "prose_words": 70
+    },
+    {
+      "index": 36,
+      "slug": "36-3-4-2-akses-data",
+      "level": 3,
+      "heading": "### 3.4.2. Akses Data",
+      "title": "3.4.2. Akses Data",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-3-9"
+      ],
+      "prose_words": 139
+    },
+    {
+      "index": 37,
+      "slug": "37-3-4-3-prosedur-generasi-jawaban",
+      "level": 3,
+      "heading": "### 3.4.3. Prosedur Generasi Jawaban",
+      "title": "3.4.3. Prosedur Generasi Jawaban",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 70
+    },
+    {
+      "index": 38,
+      "slug": "38-3-5-evaluasi-hasil-generasi",
+      "level": 2,
+      "heading": "## 3.5. Evaluasi Hasil Generasi",
+      "title": "3.5. Evaluasi Hasil Generasi",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 14
+    },
+    {
+      "index": 39,
+      "slug": "39-3-5-1-perbandingan-respons-dan-expected-result",
+      "level": 3,
+      "heading": "### 3.5.1. Perbandingan Respons dan *Expected Result*",
+      "title": "3.5.1. Perbandingan Respons dan *Expected Result*",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-3-10"
+      ],
+      "prose_words": 131
+    },
+    {
+      "index": 40,
+      "slug": "40-3-5-2-perhitungan-tingkat-keberhasilan",
+      "level": 3,
+      "heading": "### 3.5.2. Perhitungan Tingkat Keberhasilan",
+      "title": "3.5.2. Perhitungan Tingkat Keberhasilan",
+      "kind": "prose",
+      "frozen_ids": [
+        "eq-40-3-5-2-perhitungan"
+      ],
+      "prose_words": 67
+    },
+    {
+      "index": 41,
+      "slug": "41-3-5-3-analisis-perbandingan-hasil",
+      "level": 3,
+      "heading": "### 3.5.3. Analisis Perbandingan Hasil",
+      "title": "3.5.3. Analisis Perbandingan Hasil",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 197
+    },
+    {
+      "index": 42,
+      "slug": "42-bab-iv-hasil-dan-pembahasan",
+      "level": 1,
+      "heading": "# BAB IV HASIL DAN PEMBAHASAN",
+      "title": "BAB IV HASIL DAN PEMBAHASAN",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 43
+    },
+    {
+      "index": 43,
+      "slug": "43-4-1-lingkungan-pengujian",
+      "level": 2,
+      "heading": "## 4.1. Lingkungan Pengujian",
+      "title": "4.1. Lingkungan Pengujian",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-1"
+      ],
+      "prose_words": 41
+    },
+    {
+      "index": 44,
+      "slug": "44-4-2-data-penelitian",
+      "level": 2,
+      "heading": "## 4.2. Data Penelitian",
+      "title": "4.2. Data Penelitian",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-2"
+      ],
+      "prose_words": 71
+    },
+    {
+      "index": 45,
+      "slug": "45-4-3-analisis-hasil-pada-durasi-transaksi",
+      "level": 2,
+      "heading": "## 4.3. Analisis Hasil pada Durasi Transaksi",
+      "title": "4.3. Analisis Hasil pada Durasi Transaksi",
+      "kind": "heading_only",
+      "frozen_ids": [],
+      "prose_words": 0
+    },
+    {
+      "index": 46,
+      "slug": "46-4-3-1-berdasarkan-ketersediaan-konteks-bisnis",
+      "level": 3,
+      "heading": "### 4.3.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "title": "4.3.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-3"
+      ],
+      "prose_words": 66
+    },
+    {
+      "index": 47,
+      "slug": "47-4-3-2-berdasarkan-model",
+      "level": 3,
+      "heading": "### 4.3.2. Berdasarkan Model",
+      "title": "4.3.2. Berdasarkan Model",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-4"
+      ],
+      "prose_words": 52
+    },
+    {
+      "index": 48,
+      "slug": "48-4-3-3-berdasarkan-kombinasi-model-dan-konteks-bi",
+      "level": 3,
+      "heading": "### 4.3.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "title": "4.3.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-5"
+      ],
+      "prose_words": 39
+    },
+    {
+      "index": 49,
+      "slug": "49-4-4-analisis-hasil-pada-volume-lalu-lintas-dan-l",
+      "level": 2,
+      "heading": "## 4.4. Analisis Hasil pada Volume Lalu Lintas dan LHR",
+      "title": "4.4. Analisis Hasil pada Volume Lalu Lintas dan LHR",
+      "kind": "heading_only",
+      "frozen_ids": [],
+      "prose_words": 0
+    },
+    {
+      "index": 50,
+      "slug": "50-4-4-1-berdasarkan-ketersediaan-konteks-bisnis",
+      "level": 3,
+      "heading": "### 4.4.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "title": "4.4.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-6"
+      ],
+      "prose_words": 91
+    },
+    {
+      "index": 51,
+      "slug": "51-4-4-2-berdasarkan-model",
+      "level": 3,
+      "heading": "### 4.4.2. Berdasarkan Model",
+      "title": "4.4.2. Berdasarkan Model",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-7"
+      ],
+      "prose_words": 77
+    },
+    {
+      "index": 52,
+      "slug": "52-4-4-3-berdasarkan-kombinasi-model-dan-konteks-bi",
+      "level": 3,
+      "heading": "### 4.4.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "title": "4.4.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-8"
+      ],
+      "prose_words": 205
+    },
+    {
+      "index": 53,
+      "slug": "53-4-5-analisis-hasil-pada-insiden-dan-penyebab-kec",
+      "level": 2,
+      "heading": "## 4.5. Analisis Hasil pada Insiden dan Penyebab Kecelakaan",
+      "title": "4.5. Analisis Hasil pada Insiden dan Penyebab Kecelakaan",
+      "kind": "heading_only",
+      "frozen_ids": [],
+      "prose_words": 0
+    },
+    {
+      "index": 54,
+      "slug": "54-4-5-1-berdasarkan-ketersediaan-konteks-bisnis",
+      "level": 3,
+      "heading": "### 4.5.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "title": "4.5.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-9"
+      ],
+      "prose_words": 80
+    },
+    {
+      "index": 55,
+      "slug": "55-4-5-2-berdasarkan-model",
+      "level": 3,
+      "heading": "### 4.5.2. Berdasarkan Model",
+      "title": "4.5.2. Berdasarkan Model",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-10"
+      ],
+      "prose_words": 65
+    },
+    {
+      "index": 56,
+      "slug": "56-4-5-3-berdasarkan-kombinasi-model-dan-konteks-bi",
+      "level": 3,
+      "heading": "### 4.5.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "title": "4.5.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-11",
+        "tabel-4-12"
+      ],
+      "prose_words": 194
+    },
+    {
+      "index": 57,
+      "slug": "57-4-6-analisis-hasil-pada-inspeksi-dan-identitas-a",
+      "level": 2,
+      "heading": "## 4.6. Analisis Hasil pada Inspeksi dan Identitas Aset",
+      "title": "4.6. Analisis Hasil pada Inspeksi dan Identitas Aset",
+      "kind": "heading_only",
+      "frozen_ids": [],
+      "prose_words": 0
+    },
+    {
+      "index": 58,
+      "slug": "58-4-6-1-berdasarkan-ketersediaan-konteks-bisnis",
+      "level": 3,
+      "heading": "### 4.6.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "title": "4.6.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-13"
+      ],
+      "prose_words": 80
+    },
+    {
+      "index": 59,
+      "slug": "59-4-6-2-berdasarkan-model",
+      "level": 3,
+      "heading": "### 4.6.2. Berdasarkan Model",
+      "title": "4.6.2. Berdasarkan Model",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-14"
+      ],
+      "prose_words": 68
+    },
+    {
+      "index": 60,
+      "slug": "60-4-6-3-berdasarkan-kombinasi-model-dan-konteks-bi",
+      "level": 3,
+      "heading": "### 4.6.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "title": "4.6.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-15"
+      ],
+      "prose_words": 29
+    },
+    {
+      "index": 61,
+      "slug": "61-4-7-analisis-hasil-pada-spm-dan-sla-per-laporan",
+      "level": 2,
+      "heading": "## 4.7. Analisis Hasil pada SPM dan SLA per Laporan",
+      "title": "4.7. Analisis Hasil pada SPM dan SLA per Laporan",
+      "kind": "heading_only",
+      "frozen_ids": [],
+      "prose_words": 0
+    },
+    {
+      "index": 62,
+      "slug": "62-4-7-1-berdasarkan-ketersediaan-konteks-bisnis",
+      "level": 3,
+      "heading": "### 4.7.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "title": "4.7.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-16"
+      ],
+      "prose_words": 72
+    },
+    {
+      "index": 63,
+      "slug": "63-4-7-2-berdasarkan-model",
+      "level": 3,
+      "heading": "### 4.7.2. Berdasarkan Model",
+      "title": "4.7.2. Berdasarkan Model",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-17"
+      ],
+      "prose_words": 68
+    },
+    {
+      "index": 64,
+      "slug": "64-4-7-3-berdasarkan-kombinasi-model-dan-konteks-bi",
+      "level": 3,
+      "heading": "### 4.7.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "title": "4.7.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-18",
+        "tabel-4-19"
+      ],
+      "prose_words": 339
+    },
+    {
+      "index": 65,
+      "slug": "65-4-8-analisis-hasil-pada-spm-sla-periode-dan-anta",
+      "level": 2,
+      "heading": "## 4.8. Analisis Hasil pada SPM/SLA Periode dan Antarperiode",
+      "title": "4.8. Analisis Hasil pada SPM/SLA Periode dan Antarperiode",
+      "kind": "heading_only",
+      "frozen_ids": [],
+      "prose_words": 0
+    },
+    {
+      "index": 66,
+      "slug": "66-4-8-1-berdasarkan-ketersediaan-konteks-bisnis",
+      "level": 3,
+      "heading": "### 4.8.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "title": "4.8.1. Berdasarkan Ketersediaan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-20"
+      ],
+      "prose_words": 67
+    },
+    {
+      "index": 67,
+      "slug": "67-4-8-2-berdasarkan-model",
+      "level": 3,
+      "heading": "### 4.8.2. Berdasarkan Model",
+      "title": "4.8.2. Berdasarkan Model",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-21"
+      ],
+      "prose_words": 67
+    },
+    {
+      "index": 68,
+      "slug": "68-4-8-3-berdasarkan-kombinasi-model-dan-konteks-bi",
+      "level": 3,
+      "heading": "### 4.8.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "title": "4.8.3. Berdasarkan Kombinasi Model dan Konteks Bisnis",
+      "kind": "prose",
+      "frozen_ids": [
+        "tabel-4-22"
+      ],
+      "prose_words": 93
+    },
+    {
+      "index": 69,
+      "slug": "69-4-9-interpretasi-hasil",
+      "level": 2,
+      "heading": "## 4.9. Interpretasi Hasil",
+      "title": "4.9. Interpretasi Hasil",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 440
+    },
+    {
+      "index": 70,
+      "slug": "70-bab-v-penutup",
+      "level": 1,
+      "heading": "# BAB V PENUTUP",
+      "title": "BAB V PENUTUP",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 39
+    },
+    {
+      "index": 71,
+      "slug": "71-5-1-kesimpulan",
+      "level": 2,
+      "heading": "## 5.1. Kesimpulan",
+      "title": "5.1. Kesimpulan",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 339
+    },
+    {
+      "index": 72,
+      "slug": "72-5-2-saran",
+      "level": 2,
+      "heading": "## 5.2. Saran",
+      "title": "5.2. Saran",
+      "kind": "prose",
+      "frozen_ids": [],
+      "prose_words": 143
+    },
+    {
+      "index": 73,
+      "slug": "73-daftar-pustaka",
+      "level": 1,
+      "heading": "# DAFTAR PUSTAKA",
+      "title": "DAFTAR PUSTAKA",
+      "kind": "frozen_section",
+      "frozen_ids": [
+        "sec-daftar-pustaka"
+      ],
+      "prose_words": 0
+    }
+  ]
+}

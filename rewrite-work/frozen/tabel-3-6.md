@@ -1,0 +1,7 @@
+**Tabel 3.6 *Prompt* T2-C1**
+
+| Bagian | Isi prompt |
+| --- | --- |
+| Pertanyaan | Berikan ringkasan lalu lintas Ruas PEKBANG untuk 1–7 Maret 2030: total volume, LHR, dan volume per golongan kendaraan. |
+| Instruksi output | `<output_schema>` Kembalikan tepat satu objek JSON yang sesuai dengan skema berikut, tanpa teks tambahan atau blok kode. Gunakan ejaan nama sesuai data sumber. Tampilkan LHR sebagai integer; bulatkan ke bilangan terdekat dengan nilai tengah menjauh dari nol. Urutkan by_vehicle_class berdasarkan vehicle_class_id menaik. |
+| JSON Schema | `{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "T2 Traffic summary", "type": "object", "properties": {"section_id": {"type": "integer"}, "section_name": {"type": "string"}, "period": {"type": "object", "properties": {"start": {"type": "string", "format": "date"}, "end": {"type": "string", "format": "date"}}, "required": ["start", "end"], "additionalProperties": false}, "total_volume": {"type": "integer", "minimum": 0}, "lhr": {"type": "integer", "minimum": 0}, "by_vehicle_class": {"type": "array", "items": {"type": "object", "properties": {"vehicle_class_id": {"type": "integer"}, "vehicle_class_name": {"type": "string"}, "volume": {"type": "integer", "minimum": 0}}, "required": ["vehicle_class_id", "vehicle_class_name", "volume"], "additionalProperties": false}}}, "required": ["section_id", "section_name", "period", "total_volume", "lhr", "by_vehicle_class"], "additionalProperties": false}` `</output_schema>` |

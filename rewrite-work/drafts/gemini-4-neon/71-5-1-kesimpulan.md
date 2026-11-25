@@ -1,0 +1,11 @@
+## 5.1. Kesimpulan
+
+Pada pengujian dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing mencapai 45/45 PASS (100,00%) dalam menjawab kasus analisis operasional HKA TROM. Pada pengujian tanpa konteks bisnis, Muse Spark 1.3 mencatat 41/45 PASS (91,11%), sedangkan DeepSeek v4 Flash mencatat 39/45 PASS (86,67%). Tingkat keberhasilan dengan konteks bisnis lebih tinggi sebesar 8,89 poin persentase pada Muse Spark 1.3 dan 13,33 poin persentase pada DeepSeek v4 Flash.
+
+Pada pengujian tanpa konteks bisnis, Muse Spark 1.3 unggul dua PASS dibandingkan DeepSeek v4 Flash. Muse Spark 1.3 menghasilkan lebih banyak PASS pada volume lalu lintas dan LHR serta SPM/SLA per laporan, sedangkan DeepSeek v4 Flash menghasilkan lebih banyak PASS pada insiden dan penyebab kecelakaan. Adapun pada durasi transaksi, inspeksi aset, serta SPM/SLA periode dan antarperiode, seluruh jawaban kedua model mencapai PASS pada kondisi dengan dan tanpa konteks bisnis.
+
+Seluruh 10 jawaban FAIL berasal dari pengujian tanpa konteks bisnis. Pada T3-C1, empat jawaban tidak menyertakan Gol. 5. Pada dua jawaban T5-C1, frekuensi Kelalaian Pengemudi terlalu besar dan muncul kategori tambahan Kondisi Jalan yang tidak terdapat pada *expected result*, sedangkan frekuensi Mengantuk tetap sesuai. Ketidaksesuaian pada T7-C1 dan T7-C2 meliputi tiga jawaban dengan status SPM/SLA yang keliru serta satu jawaban T7-C2 yang hanya memuat empat dari 20 hasil evaluasi yang diminta.
+
+Ketika konteks bisnis tersedia, seluruh 15 kasus mencapai 3/3 PASS pada kedua model. Tanpa konteks bisnis, masing-masing model mencapai 3/3 PASS pada 12 kasus. Pada Muse Spark 1.3 tanpa konteks bisnis, T3-C1 dan T7-C2 masing-masing mencatat 2/3 PASS, sedangkan T5-C1 mencatat 1/3 PASS, dengan status ketiga kasus tersebut berubah pada pengulangan yang berbeda. Pada DeepSeek v4 Flash tanpa konteks bisnis, T3-C1 selalu gagal dengan hasil 0/3 PASS, sedangkan T7-C1 mencapai 2/3 PASS dan T7-C2 mencapai 1/3 PASS. Kedua model belum mencapai 3/3 PASS pada T3-C1 dan T7-C2, sementara satu kasus lain yang belum mencapai 3/3 PASS adalah T5-C1 pada Muse Spark 1.3 dan T7-C1 pada DeepSeek v4 Flash.
+
+Penilaian dilakukan terhadap struktur dan nilai jawaban akhir berdasarkan *expected result*. Kesimpulan ini terbatas pada 15 kasus yang masing-masing dijalankan tiga kali untuk setiap model dan kondisi pengujian.

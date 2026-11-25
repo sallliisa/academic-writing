@@ -1,51 +1,49 @@
 # BAB I PENDAHULUAN
 
-Bab pendahuluan ini membahas latar belakang penelitian, rumusan masalah, tujuan dan manfaat penelitian, batasan penelitian, serta sistematika penulisan skripsi.
+Bab ini menguraikan latar belakang penelitian, rumusan masalah, tujuan dan manfaat penelitian, batasan penelitian, serta sistematika penulisan skripsi.
 
 ## 1.1. Latar Belakang
 
-*Business Intelligence* (BI) menyediakan laporan dan analisis agar pengguna dapat memahami data organisasi dan menggunakannya untuk mengambil keputusan (Chaudhuri dkk., 2011). BI digunakan untuk kebutuhan strategis ataupun operasional. Melalui *self-service* BI, pengguna bisnis dapat membuat laporan dan menganalisis data dengan lebih sedikit bantuan dari spesialis BI (Alpar dan Schulz, 2016).
+*Business Intelligence* (BI) menyediakan laporan dan analisis agar pengguna memahami data organisasi dan memanfaatkannya dalam pengambilan keputusan (Chaudhuri dkk., 2011). BI digunakan untuk kebutuhan strategis maupun operasional. Perkembangan *self-service* BI kemudian memungkinkan pengguna bisnis menyusun laporan dan menganalisis data tanpa banyak bergantung pada spesialis BI (Alpar dan Schulz, 2016). Melalui antarmuka bahasa alami, pengguna bahkan dapat mengajukan pertanyaan mengenai data tanpa perlu menulis *query* secara langsung. Meski begitu, sistem analisis tersebut masih kesulitan menjawab pertanyaan analitis yang kompleks serta memahami konteks bisnis dan istilah bisnis yang digunakan organisasi (Sawant dan Sonawane, 2024).
 
-Pengguna dapat mengajukan pertanyaan tentang data melalui antarmuka bahasa alami tanpa perlu menulis *query* secara langsung. Namun, sistem masih kesulitan menjawab pertanyaan analitis yang kompleks serta memahami konteks dan istilah bisnis yang digunakan (Sawant dan Sonawane, 2024).
+Untuk menjawab pertanyaan pengguna, agen berbasis *Large Language Model* (LLM) dapat menjalankan analisis data dengan merencanakan langkah analisis, memilih tool, lalu memeriksa hasil tiap langkah sebelum menyampaikan jawaban akhir (Wang dkk., 2024). Dalam penelitian ini, *Agentic Business Intelligence* merujuk pada pendekatan BI yang memanfaatkan agen untuk membaca data, melakukan perhitungan, dan menjawab pertanyaan pengguna secara *on-demand*. Dalam analisis operasional, agen perlu memahami makna data serta menerapkan aturan perhitungan atau penentuan status yang sesuai.
 
-Untuk menjawab pertanyaan pengguna, agen berbasis *Large Language Model* (LLM) dapat menjalankan analisis data. Agen merencanakan langkah analisis, memilih tool, lalu memeriksa hasil setiap langkah sebelum memberikan jawaban (Wang dkk., 2024). Dalam penelitian ini, Agentic *Business Intelligence* merupakan pendekatan BI yang menggunakan agen untuk membaca data, melakukan perhitungan, dan menjawab pertanyaan pengguna secara *on-demand*.
+Kebutuhan tersebut terlihat pada HKA TROM, sistem internal milik HK Aston yang menjadi studi kasus penelitian ini. HKA TROM mengelola data transaksi, lalu lintas, insiden, inspeksi, serta pengukuran Standar Pelayanan Minimal (SPM) dan Service Level Agreement (SLA). Nama tabel dan nama kolom di dalamnya belum tentu menjelaskan hal yang diukur oleh suatu indikator, rumus yang dipakai, syarat berlakunya suatu aturan, ataupun arti dari tiap status. Sebagai contoh pada HKA TROM, Lalu Lintas Harian Rata-rata (LHR) dihitung dengan membagi total volume kendaraan terhadap jumlah hari kalender dalam periode yang ditanyakan. Jika total volume tersebut hanya dibagi dengan jumlah hari yang memiliki laporan, nilai LHR yang dihasilkan dapat berbeda.
 
-Dalam analisis operasional, agen perlu memahami arti data dan menerapkan aturan perhitungan atau penentuan status yang sesuai. HKA TROM, sistem internal HK Aston yang menjadi studi kasus penelitian ini, mengelola data transaksi, lalu lintas, insiden, inspeksi, serta pengukuran Standar Pelayanan Minimal (SPM) dan Service Level Agreement (SLA). Nama tabel dan kolom belum tentu menjelaskan apa yang diukur oleh suatu indikator, rumus yang digunakan, syarat berlakunya aturan, atau arti status. Sebagai contoh, Lalu Lintas Harian Rata-rata (LHR) pada HKA TROM dihitung dengan membagi total volume kendaraan dengan jumlah hari kalender dalam periode yang diminta. Jika total volume hanya dibagi dengan jumlah hari yang memiliki laporan, nilai LHR dapat berbeda.
+Pengaruh dokumentasi bisnis terhadap analisis berbasis LLM ditunjukkan oleh Rumiantsau dan Fokeev (2026) yang menguji *semantic layer* berupa dokumen penjelasan objek perhitungan, aturan yang digunakan, dan kejelasan istilah bisnis. Pada 99 pertanyaan ritel yang dievaluasi, penyediaan dokumen tersebut meningkatkan *Analytical Pass Rate* sebesar 17,2–23,2 poin persentase. Sejalan dengan kebutuhan tersebut, penelitian ini menyediakan konteks bisnis yang menjelaskan makna data dan aturan analisis HKA TROM untuk menguji apakah ketepatan jawaban agen berbeda pada kondisi dengan dan tanpa konteks bisnis.
 
-Rumiantsau dan Fokeev (2026) menguji *semantic layer* pada analisis berbasis LLM menggunakan dokumen yang menjelaskan apa yang dihitung dan aturan yang digunakan serta memperjelas istilah bisnis. Pada 99 pertanyaan retail yang dinilai, pemberian dokumen tersebut meningkatkan *Analytical Pass Rate* sebesar 17,2–23,2 poin persentase. Dalam penelitian ini, konteks bisnis yang diberikan ke agen menjelaskan arti data dan aturan analisis HKA TROM. Penelitian ini menguji apakah ketepatan jawaban agen berbeda antara kondisi dengan dan tanpa akses ke konteks bisnis tersebut.
+Kasus uji dipilih agar mencakup beberapa jenis analisis yang memerlukan informasi dan aturan bisnis yang berbeda. Pada sebagian kasus, agen harus menggabungkan informasi dari beberapa laporan atau mempertimbangkan tindakan yang berkaitan dengan suatu kejadian untuk menentukan statusnya. Pada kasus lain, agen perlu memperhitungkan data yang tidak tersedia atau membandingkan status pemenuhan setiap indikator SPM/SLA pada dua periode.
 
-Kasus uji dipilih untuk mencakup beberapa jenis analisis yang memerlukan informasi dan aturan bisnis berbeda. Pada sebagian kasus, agen perlu menggabungkan informasi dari beberapa laporan atau mempertimbangkan tindakan yang berkaitan dengan suatu kejadian untuk menentukan statusnya. Pada kasus lain, agen perlu memperhitungkan data yang tidak tersedia atau membandingkan status pemenuhan setiap indikator SPM/SLA pada dua periode.
-
-Penelitian ini membandingkan ketepatan jawaban Muse Spark 1.3 dan DeepSeek v4 Flash pada kasus analisis operasional HKA TROM. Setiap model diuji dengan dan tanpa konteks bisnis menggunakan kasus dan *expected result* yang sama. *Expected result* dihitung dari data setiap kasus sesuai aturan bisnis HKA TROM, lalu digunakan untuk menilai jawaban agen. Hasil perbandingan dapat menjadi pertimbangan saat memilih model dan membuat dokumentasi bisnis untuk analisis berbasis agen.
+Penelitian ini membandingkan ketepatan jawaban Muse Spark 1.3 dan DeepSeek v4 Flash pada kasus analisis operasional HKA TROM. Kedua model diuji pada kondisi dengan dan tanpa konteks bisnis menggunakan kasus uji serta *expected result* yang sama. *Expected result* dihitung dari data masing-masing kasus sesuai aturan bisnis HKA TROM, lalu digunakan untuk mengevaluasi jawaban agen. Hasil perbandingan ini dapat menjadi pertimbangan saat memilih model dan menyusun dokumentasi bisnis untuk analisis berbasis agen.
 
 ## 1.2. Rumusan Masalah
 
-Penelitian ini berfokus pada ketepatan jawaban agen dalam analisis transaksi, lalu lintas, insiden, inspeksi, serta SPM/SLA pada HKA TROM. Rumusan masalah yang dikaji adalah bagaimana ketepatan jawaban Muse Spark 1.3 dan DeepSeek v4 Flash ketika diuji dengan dan tanpa konteks bisnis, berdasarkan kesesuaian jawaban masing-masing model dengan *expected result* pada setiap kasus.
+Penelitian ini berfokus pada ketepatan jawaban agen dalam menganalisis transaksi, lalu lintas, insiden, inspeksi, serta SPM/SLA pada HKA TROM. Rumusan masalah yang dikaji adalah bagaimana ketepatan jawaban Muse Spark 1.3 dan DeepSeek v4 Flash ketika diuji dengan dan tanpa konteks bisnis, berdasarkan kesesuaian jawaban masing-masing model terhadap *expected result* pada setiap kasus.
 
 ## 1.3. Tujuan Penelitian
 
-Penelitian ini bertujuan untuk mengevaluasi ketepatan jawaban *Agentic Business Intelligence* pada kasus analisis operasional HKA TROM dengan membandingkan Muse Spark 1.3 dan DeepSeek v4 Flash, masing-masing dengan dan tanpa konteks bisnis. Perbandingan menggunakan tingkat keberhasilan, yaitu persentase jawaban yang sesuai dengan *expected result*, serta rincian hasil pada setiap kasus dan pengulangan.
+Penelitian ini bertujuan mengevaluasi ketepatan jawaban *Agentic Business Intelligence* pada kasus analisis operasional HKA TROM dengan membandingkan Muse Spark 1.3 dan DeepSeek v4 Flash yang masing-masing diuji dengan dan tanpa konteks bisnis. Perbandingan tersebut menggunakan tingkat keberhasilan, yakni persentase jawaban yang sesuai dengan *expected result*, disertai rincian hasil pada setiap kasus dan pengulangan.
 
 ## 1.4. Manfaat Penelitian
 
-Manfaat penelitian bagi kajian akademik dan pengembangan sistem analitik adalah sebagai berikut:
+Manfaat penelitian ini ditujukan bagi kajian akademik dan pengembangan sistem analitik sebagai berikut.
 
-1. Memberikan bukti empiris tentang ketepatan jawaban *Agentic Business Intelligence* pada kasus analisis operasional HKA TROM.
-2. Memberikan contoh cara mengevaluasi agen analisis data dan membuat konteks bisnis. Hasil penelitian dapat menjadi pertimbangan saat memilih model dan menyiapkan dokumentasi bisnis untuk kebutuhan analisis yang sejenis.
+1. Bagi kajian akademik, penelitian ini menyediakan bukti empiris mengenai ketepatan jawaban *Agentic Business Intelligence* pada kasus analisis operasional HKA TROM.
+2. Bagi pengembangan sistem analitik, penelitian ini memberikan contoh cara mengevaluasi agen analisis data dan menyusun konteks bisnis, sementara hasil penelitiannya dapat menjadi pertimbangan dalam memilih model serta menyiapkan dokumentasi bisnis untuk kebutuhan analisis serupa.
 
 ## 1.5. Batasan Penelitian
 
-Batasan penelitian ini adalah sebagai berikut:
+Ruang lingkup penelitian ini dibatasi oleh ketentuan berikut.
 
-1. Pengujian terbatas pada 15 kasus dari sembilan jenis tugas analisis operasional HKA TROM, yang mencakup transaksi, lalu lintas, insiden, inspeksi, serta SPM/SLA.
-2. Sebanyak 237 baris data sintetis digunakan untuk kasus uji dan perhitungan *expected result*. Data ini dibuat berdasarkan struktur, relasi tabel, konfigurasi, dan aturan bisnis HKA TROM.
-3. Pada kedua kondisi pengujian, agen dapat membaca sumber data, data master, dan konfigurasi melalui layanan yang sama. Agen tidak diberi kode fitur analitik, query yang digunakan oleh fitur tersebut, hasil dashboard, *expected result*, atau data yang sudah diolah menjadi jawaban untuk kasus uji.
-4. Tujuh dokumen konteks bisnis hanya tersedia pada kondisi dengan konteks bisnis dan diberikan bersama kepada agen. Pengaruh tiap dokumen atau aturan tidak diuji secara terpisah.
-5. Evaluasi membandingkan 180 jawaban terstruktur dari kedua model dengan *expected result*. Hasil penilaian digunakan untuk membandingkan tingkat keberhasilan kedua model dan melihat apakah hasil setiap kasus berubah antara pengulangan.
+1. Pengujian dibatasi pada 15 kasus dari sembilan jenis tugas analisis operasional HKA TROM yang mencakup transaksi, lalu lintas, insiden, inspeksi, dan SPM/SLA.
+2. Perhitungan *expected result* dan pengujian kasus menggunakan 237 baris data sintetis yang dibuat berdasarkan struktur, relasi tabel, konfigurasi, dan aturan bisnis HKA TROM.
+3. Pada kedua kondisi pengujian, agen dapat membaca sumber data, data master, dan konfigurasi melalui layanan yang sama. Agen tidak diberi kode fitur analitik, query yang dipakai fitur tersebut, hasil dashboard, *expected result*, maupun data yang telah diolah menjadi jawaban untuk kasus uji.
+4. Tujuh dokumen konteks bisnis hanya tersedia pada kondisi dengan konteks bisnis dan diberikan secara bersamaan kepada agen, sehingga pengaruh tiap dokumen atau aturan tidak diuji secara terpisah.
+5. Evaluasi membandingkan 180 jawaban terstruktur dari kedua model terhadap *expected result*. Hasil penilaian tersebut digunakan untuk membandingkan tingkat keberhasilan kedua model sekaligus melihat apakah hasil tiap kasus berubah pada pengulangan yang berbeda.
 
 ## 1.6. Sistematika Penulisan
 
-Laporan skripsi ini disusun dalam lima bab dengan sistematika penulisan sebagai berikut:
+Laporan skripsi ini disusun ke dalam lima bab dengan sistematika penulisan yang disajikan pada tabel berikut.
 
 | BAB I | PENDAHULUAN |
 | :--- | :--- |
@@ -61,11 +59,11 @@ Laporan skripsi ini disusun dalam lima bab dengan sistematika penulisan sebagai 
 
 # BAB II TINJAUAN PUSTAKA
 
-Bab ini membahas penelitian terdahulu dan konsep yang digunakan dalam evaluasi *Agentic Business Intelligence*. Pembahasan meliputi *Business Intelligence*, agen berbasis LLM, analisis data melalui bahasa alami, *prompt* dan konteks bisnis, model yang digunakan, serta evaluasi hasil analisis.
+Bab ini menguraikan penelitian terdahulu dan konsep dasar yang mendasari evaluasi Agentic Business Intelligence. Pembahasan mencakup Business Intelligence, agen berbasis LLM, analisis data melalui bahasa alami, penggunaan prompt dan konteks bisnis, model yang digunakan, serta evaluasi hasil analisis.
 
 ## 2.1. State-of-the-art
 
-Penelitian terkait *Agentic Business Intelligence* mencakup penggunaan bahasa alami untuk mengakses data, agen berbasis LLM untuk menjalankan analisis, dan evaluasi agen pada tugas bisnis. Perbandingan penelitian tersebut disajikan pada Tabel 2.1.
+Penelitian terdahulu yang berkaitan dengan Agentic Business Intelligence mencakup tiga area, yaitu pemanfaatan bahasa alami untuk mengakses data, penggunaan agen berbasis LLM untuk menjalankan analisis, serta evaluasi agen pada tugas bisnis. Perbandingan penelitian tersebut disajikan pada Tabel 2.1.
 
 **Tabel 2.1 Perbandingan Penelitian Terkait**
 
@@ -80,91 +78,81 @@ Penelitian terkait *Agentic Business Intelligence* mencakup penggunaan bahasa al
 | 7 | Rumiantsau & Fokeev (2026) | Pengaruh semantic layer pada analisis berbasis LLM | 100 pertanyaan retail. Sebanyak 99 dinilai setelah satu query referensi gagal dieksekusi | Analytical Pass Rate meningkat 17,2–23,2 poin persentase berdasarkan penilaian Claude Sonnet 4.6 sebagai judge. | Menguji pemberian dokumen konteks bisnis pada satu dataset retail. Dengan maupun tanpa konteks bisnis, model menghasilkan satu query SQL per pertanyaan tanpa menerima umpan balik eksekusi atau kesempatan memperbaiki query. |
 | 8 | Egg dkk. (2025) — DABstep | Evaluasi agen pada tugas analisis data bertahap | Data CSV/JSON dan dokumentasi bisnis untuk 450 pertanyaan analisis pembayaran | Jawaban akhir dibandingkan dengan *expected result* menggunakan normalisasi dan toleransi sesuai tipe jawaban | Mencakup analisis dari beberapa sumber data dan penerapan aturan bisnis. Perbandingan dengan dan tanpa dokumen konteks tidak diuji. |
 
-Sawant dan Sonawane (2024) membahas antarmuka bahasa alami yang memungkinkan pengguna mengakses data tanpa menulis *query* sendiri. Sistem dengan antarmuka tersebut masih kesulitan memahami pertanyaan analitis yang kompleks, termasuk konteks dan arti data yang dimaksud pengguna. Selain memahami pertanyaan pengguna, agen perlu memilih sumber data dan menentukan langkah analisis untuk menjawabnya.
+Antarmuka bahasa alami memungkinkan pengguna mengakses data tanpa menulis query sendiri, tetapi pertanyaan analitis yang kompleks masih menimbulkan kendala, termasuk dalam menangkap konteks dan makna data yang dimaksud pengguna (Sawant dan Sonawane, 2024). Untuk menjawab pertanyaan semacam itu, agen tidak cukup memahami kalimat pengguna, melainkan juga perlu memilih sumber data dan menentukan langkah analisis yang tepat. Penelitian lain membandingkan model yang hanya menerima skema data dengan model yang turut diberi dokumen konteks bisnis (Rumiantsau dan Fokeev, 2026). Pada kedua kondisi tersebut, setiap model menghasilkan satu query SQL per pertanyaan tanpa umpan balik eksekusi maupun kesempatan memperbaiki query. Hasil pada 99 pertanyaan retail menunjukkan bahwa penambahan dokumen konteks bisnis meningkatkan Analytical Pass Rate sebesar 17,2–23,2 poin persentase, dengan Claude Sonnet 4.6 berperan sebagai judge yang menilai jawaban sambil mempertimbangkan hasil eksekusi query (Rumiantsau dan Fokeev, 2026).
 
-Rumiantsau dan Fokeev (2026) membandingkan model yang hanya menerima skema data dengan model yang juga menerima dokumen konteks bisnis. Pada kedua kondisi, model menghasilkan satu *query* SQL per pertanyaan tanpa menerima umpan balik eksekusi atau kesempatan memperbaiki *query*. Pada 99 pertanyaan *retail*, penambahan dokumen tersebut meningkatkan *Analytical Pass Rate* sebesar 17,2–23,2 poin persentase. Claude Sonnet 4.6 digunakan sebagai *judge* untuk menilai jawaban dengan mempertimbangkan hasil eksekusi *query*.
+Pada sisi eksekusi tugas, evaluasi agen di berbagai lingkungan interaktif melalui AgentBench menemukan bahwa penalaran, pengambilan keputusan, dan kepatuhan terhadap instruksi masih menjadi kendala (X. Liu dkk., 2024). Untuk tugas data science, Data Interpreter menangani analisis bertahap dengan perencanaan berbasis graf serta verifikasi bertahap selama analisis berlangsung (Hong dkk., 2025).
 
-Kemampuan agen menjalankan tugas diuji dalam AgentBench pada berbagai lingkungan interaktif. Pengujian tersebut menemukan kendala dalam penalaran, pengambilan keputusan, dan kepatuhan terhadap instruksi (X. Liu dkk., 2024). Untuk tugas *data science*, Data Interpreter menggunakan perencanaan berbasis graf dan verifikasi bertahap selama analisis berlangsung (Hong dkk., 2025).
+Tugas bisnis yang digunakan dalam evaluasi agen cukup beragam. InsightBench menilai penyusunan insight dan ringkasan untuk analisis yang bersifat open-ended (Sahu dkk., 2025), sedangkan EnterpriseBench mencakup pekerjaan dari beberapa fungsi organisasi (Vishwakarma dkk., 2025). Di lingkungan enterprise, Spider 2.0 menguji workflow Text-to-SQL yang menuntut pemahaman terhadap metadata dan dokumentasi data (Lei dkk., 2025).
 
-Tugas bisnis yang digunakan dalam evaluasi agen cukup beragam. InsightBench menilai *insight* dan ringkasan hasil analisis yang bersifat *open-ended* (Sahu dkk., 2025), sedangkan EnterpriseBench mencakup pekerjaan dari beberapa fungsi organisasi (Vishwakarma dkk., 2025). Spider 2.0 menguji *workflow Text-to-SQL* pada lingkungan *enterprise*, yang memerlukan pemahaman terhadap metadata dan dokumentasi data (Lei dkk., 2025).
+Adapun DABstep memakai pertanyaan analisis yang bersumber dari aktivitas operasional Adyen, penyedia layanan pembayaran (Adyen, n.d.). Dalam DABstep, agen harus membaca data terstruktur beserta dokumentasi bisnis lalu menjalankan beberapa langkah analisis, kemudian jawaban akhirnya dibandingkan terhadap expected result, yaitu jawaban yang diharapkan untuk pertanyaan tersebut, dengan aturan perbandingan yang disesuaikan dengan tipe jawabannya (Egg dkk., 2025).
 
-DABstep menggunakan pertanyaan analisis dari kegiatan operasional Adyen, perusahaan penyedia layanan pembayaran (Adyen, n.d.). Agen perlu membaca data terstruktur dan dokumentasi bisnis, lalu menjalankan beberapa langkah analisis. Jawaban akhirnya dibandingkan dengan *expected result*, yaitu jawaban yang diharapkan untuk pertanyaan tersebut. Aturan perbandingannya disesuaikan dengan tipe jawaban (Egg dkk., 2025).
-
-Dalam penelitian ini, kasus analisis operasional menggunakan data sintetis yang mengikuti skema HKA TROM. Setiap kasus meminta hasil perhitungan atau penentuan status, seperti rata-rata durasi transaksi dan status penyelesaian insiden. *Expected result* disiapkan berdasarkan data dan aturan bisnis HKA TROM sebelum pengujian, lalu digunakan untuk menilai jawaban akhir agen.
-
-Nama tabel dan kolom belum tentu menjelaskan arti data dan aturan perhitungannya. Penjelasan tersebut diberikan melalui dokumen konteks bisnis. Untuk melihat apakah ketepatan jawaban berubah ketika dokumen itu tersedia, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing diuji dengan dan tanpa akses ke dokumen konteks bisnis.
+Pada penelitian ini, kasus analisis operasional menggunakan data sintetis yang mengikuti skema HKA TROM, dengan setiap kasus meminta hasil perhitungan atau penentuan status seperti rata-rata durasi transaksi dan status penyelesaian insiden. Sebelum pengujian dijalankan, expected result disusun terlebih dahulu berdasarkan data dan aturan bisnis HKA TROM untuk mengevaluasi jawaban akhir agen. Karena nama tabel dan kolom belum tentu menjelaskan makna data dan aturan perhitungannya, informasi tersebut disediakan melalui dokumen konteks bisnis. Untuk mengamati apakah ketepatan jawaban berubah saat dokumen konteks bisnis tersedia, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing diuji pada kondisi dengan dan tanpa akses ke dokumen konteks bisnis.
 
 ## 2.2. Business Intelligence
 
-*Business Intelligence* (BI) adalah kumpulan teknologi, proses, dan aplikasi untuk mengolah data organisasi menjadi informasi yang membantu pengambilan keputusan. BI mencakup komponen seperti *data warehouse*, *Online Analytical Processing* (OLAP), *reporting server*, *dashboard*, *ad hoc query*, dan *analytical engine*. Komponen tersebut digunakan untuk menyimpan dan mengolah data, menyajikan laporan, serta melakukan analisis sesuai kebutuhan pengguna (Chaudhuri dkk., 2011).
+Business Intelligence (BI) merupakan kumpulan teknologi, proses, dan aplikasi yang mengubah data organisasi menjadi informasi pendukung pengambilan keputusan (Chaudhuri dkk., 2011). Untuk menyimpan dan memproses data, menyajikan laporan, serta menjalankan analisis sesuai kebutuhan pengguna, BI mencakup komponen seperti data warehouse, Online Analytical Processing (OLAP), reporting server, dashboard, ad hoc query, dan analytical engine (Chaudhuri dkk., 2011).
 
-Dalam analisis BI, pengguna menentukan nilai yang ingin dihitung dan cara mengelompokkan hasilnya. Nilai yang dihitung disebut *measure*, sedangkan pengelompokannya menggunakan *dimension*, seperti waktu atau kategori data (Quamar dkk., 2020). Melalui *self-service BI*, pengguna bisnis dapat melakukan analisis tersebut dengan lebih sedikit bantuan dari pengembang atau unit BI (Alpar dan Schulz, 2016).
+Dalam analisis BI, pengguna menentukan nilai yang akan dihitung sebagai measure serta cara mengelompokkan hasilnya sebagai dimension, misalnya menurut waktu atau kategori data (Quamar dkk., 2020). Melalui self-service BI, pengguna bisnis dapat menjalankan analisis tersebut dengan bantuan yang lebih sedikit dari pengembang atau unit BI (Alpar dan Schulz, 2016).
 
 ## 2.3. Agen Berbasis Kecerdasan Buatan
 
-Agen berbasis LLM menggunakan model bahasa untuk merencanakan dan memilih tindakan sesuai tugas yang diberikan. Melalui *tool*, agen dapat membaca data atau menjalankan fungsi di luar model. Hasil dari tindakan tersebut digunakan untuk menentukan langkah berikutnya (Wang dkk., 2024).
+Agen berbasis LLM menggunakan model bahasa untuk merencanakan dan memilih tindakan yang sesuai dengan tugas yang diberikan (Wang dkk., 2024). Melalui tool, agen dapat membaca data atau memanggil fungsi di luar model, lalu memanfaatkan hasil tindakan tersebut untuk menentukan langkah berikutnya. Interaksi semacam ini dapat berjalan di dalam tool call loop, saat agen memilih tool beserta parameter input, menerima hasilnya, dan menilai apakah informasi tambahan masih dibutuhkan (Wang dkk., 2024).
 
-Interaksi ini dapat berlangsung dalam *tool call loop*. Agen memilih *tool* dan parameter *input*, menerima hasilnya, lalu menentukan apakah masih ada informasi yang perlu diperoleh (Wang dkk., 2024). Sebagai contoh, agen membaca skema untuk mengetahui kolom yang tersedia sebelum mengambil data yang sesuai dengan pertanyaan. Jika data tersebut belum cukup, agen dapat melakukan *tool call* berikutnya. Pada Data Interpreter, rencana analisis juga dapat disesuaikan berdasarkan hasil yang diperoleh selama pengerjaan tugas (Hong dkk., 2025).
+Sebagai contoh, agen membaca skema terlebih dahulu untuk melihat kolom yang tersedia sebelum mengambil data yang sesuai dengan pertanyaan. Jika data yang diambil belum memadai, agen dapat menjalankan tool call berikutnya. Pada Data Interpreter, rencana analisis juga dapat disesuaikan berdasarkan hasil yang didapat selama pengerjaan tugas (Hong dkk., 2025).
 
-Kesalahan dapat terjadi ketika agen memilih data atau memahami hasil *tool call*, sehingga perhitungan berikutnya menggunakan informasi yang keliru. AgentBench menemukan bahwa penalaran dan kepatuhan terhadap instruksi masih menjadi kendala dalam penyelesaian tugas interaktif (X. Liu dkk., 2024).
+Kesalahan dapat muncul ketika agen keliru memilih data atau salah memahami hasil tool call, sehingga perhitungan pada langkah selanjutnya bertumpu pada informasi yang keliru. Temuan pada AgentBench juga menunjukkan bahwa penalaran dan kepatuhan terhadap instruksi masih menjadi kendala bagi agen dalam menyelesaikan tugas interaktif (X. Liu dkk., 2024).
 
 ### 2.3.1. Tool dan Model Context Protocol
 
-*Tool* adalah fungsi yang dapat dipanggil agen, misalnya untuk membaca skema atau mengambil data. Deskripsi *tool* menjelaskan fungsi, parameter *input*, dan *output* yang dikembalikan (Anthropic, 2025).
+Tool adalah fungsi yang dapat dipanggil agen, misalnya untuk membaca skema atau mengambil data, dengan deskripsi yang menjelaskan fungsi, parameter input, serta output yang dikembalikan (Anthropic, 2025). Perancangan tool perlu diselaraskan dengan tugas agen dan memberi batas fungsi yang mudah dibedakan pada setiap tool, karena fungsi yang saling tumpang tindih pada beberapa tool dapat menyulitkan pemilihan tool yang tepat. Selain itu, penggunaan tool perlu diuji pada tugas yang relevan (Anthropic, 2025).
 
-Anthropic (2025) menyarankan agar *tool* disesuaikan dengan tugas agen dan memiliki fungsi yang mudah dibedakan. Jika beberapa *tool* memiliki fungsi yang tumpang tindih, agen dapat kesulitan menentukan *tool* yang sesuai. Penggunaan *tool* juga perlu diuji pada tugas yang relevan.
+Pada akses basis data, daftar tabel dan view membantu agen memilih sumber data, skema menjelaskan kolom serta hubungan antartabel, dan nilai untuk analisis berasal dari pembacaan data. Sebagai contoh, BridgeScope menyediakan fungsi untuk mengambil skema sekaligus menjalankan query pembacaan data (Weng dkk., 2026). Untuk basis data yang memiliki banyak objek, BridgeScope memungkinkan agen mengambil nama tabel dan view terlebih dahulu, lalu meminta detail objek yang diperlukan secara terpisah (Weng dkk., 2026).
 
-Pada akses basis data, daftar tabel dan *view* membantu agen memilih sumber data. Skema menjelaskan kolom dan hubungan antartabel, sedangkan nilai yang akan dianalisis diperoleh dengan membaca data. Sebagai contoh, BridgeScope menyediakan fungsi untuk memperoleh skema dan menjalankan *query* pembacaan data. Untuk basis data dengan banyak objek, BridgeScope memungkinkan agen memperoleh nama tabel dan *view* terlebih dahulu, lalu meminta rincian objek yang diperlukan secara terpisah (Weng dkk., 2026).
-
-*Model Context Protocol* (MCP) menghubungkan aplikasi yang menjalankan agen dengan server penyedia *tool* dan sumber informasi. Dalam MCP, *host* mengelola interaksi dengan model dan konteks percakapan. *Client* di dalam *host* menangani komunikasi dengan server. Setiap *client* terhubung dengan satu server, sedangkan satu *host* dapat menjalankan beberapa *client* (Model Context Protocol, 2026).
+Untuk menghubungkan aplikasi yang menjalankan agen dengan server penyedia tool dan sumber informasi, digunakan Model Context Protocol (MCP) (Model Context Protocol, 2026). Di dalam MCP, host mengelola interaksi dengan model beserta konteks percakapan, sedangkan client di dalam host menangani komunikasi dengan server. Setiap client terhubung ke satu server, sementara satu host dapat menjalankan beberapa client (Model Context Protocol, 2026).
 
 ## 2.4. Agentic Business Intelligence
 
-*Agentic Business Intelligence* dalam penelitian ini adalah penggunaan agen untuk menjalankan analisis data bisnis. Pengguna menyampaikan pertanyaan, kemudian agen membaca data melalui *tool*, melakukan perhitungan, dan menyusun jawaban.
+Pada penelitian ini, Agentic Business Intelligence berarti penggunaan agen untuk menjalankan analisis data bisnis. Saat pengguna mengajukan pertanyaan, agen membaca data melalui tool, melakukan perhitungan, dan menyusun jawabannya.
 
-Untuk menjawab suatu pertanyaan, agen dapat memerlukan informasi dari beberapa sumber. Pada DABstep, agen memilih data yang diperlukan, menghubungkan informasi dari sumber yang berbeda, dan menerapkan aturan bisnis dalam perhitungan (Egg dkk., 2025). Dalam penelitian ini, data insiden HKA TROM perlu dihubungkan dengan data tindakan penanganan yang tersimpan dalam tabel terpisah. Insiden dinyatakan selesai jika memiliki minimal satu tindakan penanganan dan seluruh tindakan tersebut sudah selesai.
+Menjawab satu pertanyaan dapat memerlukan informasi dari beberapa sumber. Pada DABstep, agen memilih data yang dibutuhkan, menautkan informasi dari sumber berbeda, dan menerapkan aturan bisnis dalam perhitungan (Egg dkk., 2025). Pola serupa muncul pada penelitian ini, ketika data insiden HKA TROM harus digabungkan dengan data tindakan penanganan yang tersimpan di tabel terpisah. Suatu insiden dinyatakan selesai jika memiliki minimal satu tindakan penanganan dan seluruh tindakan penanganan tersebut sudah selesai.
 
-Setelah memperoleh data, agen dapat menjumlahkan nilai, menghitung banyaknya data, atau mencari rata-rata. Jika pertanyaan meminta hasil per kategori atau per periode, perhitungan dilakukan untuk setiap kelompok data. TableBench mencakup perhitungan total, jumlah data, dan perbandingan hasil antarperiode (Wu dkk., 2025).
+Setelah data terkumpul, agen dapat menjumlahkan nilai, menghitung jumlah data, atau menghitung rata-rata. Apabila pertanyaan meminta hasil per kategori atau per periode, perhitungan dijalankan pada masing-masing kelompok data. Operasi semacam ini dicakup dalam TableBench yang memuat perhitungan total, pencacahan, dan perbandingan hasil antarperiode (Wu dkk., 2025).
 
-Untuk menentukan status berdasarkan suatu batas, agen perlu memeriksa operator pembanding dan syarat yang berlaku. Syarat *lebih dari* tidak mencakup nilai yang tepat pada batas, sedangkan *lebih dari atau sama dengan* mencakup nilai tersebut. NumericBench menguji perbandingan lebih besar, lebih kecil, atau sama dengan, termasuk perbandingan yang digabungkan dengan kondisi tertentu (Li dkk., 2025).
+Untuk menentukan status terhadap suatu batas, agen harus mencermati operator perbandingan dan syarat yang berlaku. Operator lebih dari tidak menyertakan nilai yang tepat berada pada batas, sedangkan lebih dari atau sama dengan tetap memasukkan nilai batas tersebut. Ketepatan perbandingan lebih besar, lebih kecil, dan sama dengan, termasuk ketika digabungkan dengan syarat tertentu, diuji pada NumericBench (Li dkk., 2025).
 
 ## 2.5. Analisis Data melalui Bahasa Alami
 
-Antarmuka bahasa alami memungkinkan pengguna meminta analisis melalui pertanyaan atau instruksi. Sawant dan Sonawane (2024) membahas *Natural Language Interface to Databases* (NLIDB) untuk mengakses basis data dan *Natural Language Interface to Visualization* (NLIV) untuk membuat visualisasi. Sistem perlu memahami istilah dalam pertanyaan dan menghubungkannya dengan data yang tersedia.
+Antarmuka bahasa alami memungkinkan pengguna meminta analisis secara langsung melalui pertanyaan atau instruksi. Pendekatan ini mencakup Natural Language Interface to Databases (NLIDB) untuk mengakses basis data serta Natural Language Interface to Visualization (NLIV) untuk membuat visualisasi (Sawant dan Sonawane, 2024).
 
-Untuk menjawab pertanyaan tentang total volume kendaraan per bulan, misalnya, sistem perlu mengelompokkan data berdasarkan bulan dan menjumlahkan volume pada setiap kelompok. Jika pengguna juga menyebut ruas atau rentang tanggal, sistem hanya menggunakan data yang sesuai dengan keterangan tersebut. Dalam *conversational BI*, istilah dalam pertanyaan dihubungkan dengan pengetahuan tentang domain, *measure*, dan *dimension* agar sistem dapat menentukan analisis yang diminta (Quamar dkk., 2020).
+Agar pertanyaan dapat dijawab dengan tepat, sistem harus memahami istilah yang dipakai pengguna lalu memetakannya ke data yang tersedia. Sebagai contoh, menghitung total volume kendaraan per bulan memerlukan pengelompokan data menurut bulan dan penjumlahan volume pada setiap kelompok. Jika pengguna juga menyebutkan ruas tertentu atau rentang tanggal, sistem hanya menggunakan data yang memenuhi batasan tersebut.
 
-Istilah bisnis juga perlu memiliki definisi yang jelas (Quamar dkk., 2020). Dalam penelitian ini, aturan tentang kapan suatu insiden dianggap selesai dan cara menghitung rata-rata harian merupakan contoh informasi yang belum tentu dapat diketahui dari nama kolom.
+Pada conversational BI, istilah dalam pertanyaan ditautkan dengan pengetahuan domain, measure, dan dimension agar sistem dapat menentukan analisis yang diminta (Quamar dkk., 2020). Selain pemetaan struktur data, istilah bisnis juga memerlukan definisi yang jelas (Quamar dkk., 2020). Dalam penelitian ini, aturan kapan suatu insiden dihitung selesai serta cara menghitung rata-rata harian menjadi contoh informasi yang belum tentu dapat disimpulkan dari nama kolom.
 
 ## 2.6. Prompt dan Konteks Bisnis
 
-*Prompt* adalah instruksi atau pertanyaan yang diberikan kepada model untuk mengarahkan jawabannya. Selain menjelaskan tugas, *prompt* dapat memuat informasi tambahan, contoh, dan format jawaban yang diminta. Brown dkk. (2020) menunjukkan bahwa GPT-3 dapat menjalankan berbagai tugas melalui instruksi atau contoh dalam *prompt* tanpa *fine-tuning* khusus untuk setiap tugas.
+Prompt adalah instruksi atau pertanyaan yang diberikan kepada model untuk mengarahkan jawabannya. Selain menjelaskan tugas, prompt dapat memuat informasi tambahan, contoh, serta format jawaban yang diminta. Pengujian pada GPT-3 menunjukkan bahwa model bahasa dapat menjalankan berbagai tugas melalui instruksi atau contoh di dalam prompt tanpa memerlukan fine-tuning khusus untuk tiap tugas (Brown dkk., 2020).
 
-Dalam analisis data, agen dapat menggunakan dokumen konteks bisnis untuk memahami arti data dan aturan perhitungannya. Pada DABstep, dokumentasi bisnis disertakan bersama data dari beberapa sumber agar agen dapat menjalankan analisis sesuai aturan yang berlaku (Egg dkk., 2025). Dalam penelitian ini, agen diuji dengan dan tanpa akses ke dokumen konteks bisnis.
+Dalam analisis data, agen dapat memanfaatkan dokumen konteks bisnis untuk memahami makna data beserta aturan perhitungannya. Pada DABstep, dokumentasi bisnis menyertai data dari beberapa sumber agar agen dapat menjalankan analisis sesuai aturan yang berlaku (Egg dkk., 2025). Dalam penelitian ini, agen diuji pada kondisi dengan dan tanpa akses ke dokumen konteks bisnis.
 
 ### 2.6.1. Struktur dan Isi Konteks Bisnis
 
-Dokumen konteks bisnis dapat memuat arti setiap baris data, hubungan antartabel, satuan, dan arti nilai status. Istilah yang digunakan perlu konsisten agar objek atau proses yang sama tidak dijelaskan dengan arti yang berbeda (Gruber, 1993).
+Dokumen konteks bisnis dapat menjelaskan makna setiap baris data, hubungan antartabel, satuan, serta arti nilai status. Istilah di dalamnya harus dijaga tetap konsisten agar objek atau proses yang sama tidak dijelaskan dengan makna berbeda (Gruber, 1993). Selain itu, jenis pertanyaan yang ditargetkan menentukan istilah dan hubungan apa saja yang perlu dijelaskan, dengan tingkat rincian yang memadai agar pertanyaan tersebut dapat dijawab (Noy dan McGuinness, 2001).
 
-Noy dan McGuinness (2001) menggunakan jenis pertanyaan yang ingin dijawab untuk menentukan istilah dan hubungan yang perlu dijelaskan. Penjelasan tersebut perlu cukup rinci agar jenis pertanyaan itu dapat dijawab. Dokumen konteks bisnis dalam penelitian ini menjelaskan cara memilih data, hubungan antartabel, dan ketentuan perhitungan sesuai aturan HKA TROM.
-
-Aturan perhitungan menjelaskan, misalnya, cara memperlakukan nilai null dan jumlah hari yang digunakan untuk menghitung rata-rata harian. Rata-rata volume kendaraan per hari dapat berbeda jika total volume dibagi dengan jumlah seluruh hari kalender atau hanya jumlah hari yang memiliki data. Dokumen konteks juga perlu menjelaskan kapan suatu batas atau syarat berlaku. Dalam penelitian ini, penjelasan tersebut dikelompokkan menurut topik analisis.
+Pada penelitian ini, dokumen konteks bisnis menjelaskan cara memilih data, hubungan antartabel, serta ketentuan perhitungan sesuai aturan HKA TROM. Aturan perhitungan tersebut menjelaskan, misalnya, penanganan nilai null dan jumlah hari yang dipakai untuk rata-rata harian. Sebagai contoh, rata-rata harian volume kendaraan dapat berbeda bergantung pada apakah total volume dibagi dengan seluruh hari kalender atau hanya hari yang memuat data. Dokumen konteks bisnis juga perlu memperjelas kapan suatu batas atau syarat berlaku. Seluruh penjelasan tersebut dalam penelitian ini dikelompokkan berdasarkan topik analisis.
 
 ### 2.6.2. *Skills*
 
-*Skill* adalah kumpulan instruksi dan bahan pendukung untuk membantu agen menjalankan tugas tertentu. Dalam format Agent Skills, SKILL.md memuat nama, deskripsi kegunaan, dan instruksi utama. Informasi yang lebih rinci dapat disimpan dalam dokumen referensi dan dibaca saat diperlukan (Agent Skills, n.d.).
+Skill adalah paket instruksi dan materi pendukung yang membantu agen menjalankan tugas tertentu (Agent Skills, n.d.). Dalam format Agent Skills, SKILL.md memuat nama, deskripsi penggunaan, dan instruksi utama, sedangkan penjelasan yang lebih rinci dapat disimpan pada dokumen referensi dan dibaca ketika diperlukan (Agent Skills, n.d.).
 
-Dalam penelitian ini, SKILL.md mengarahkan agen ke referensi yang sesuai dengan pertanyaan. Dokumen referensi memuat penjelasan istilah dan aturan bisnis untuk setiap topik. Agen dapat membaca lebih dari satu referensi apabila pertanyaannya memerlukan informasi dari beberapa topik.
+Pada penelitian ini, SKILL.md mengarahkan agen ke referensi yang sesuai dengan pertanyaan. Dokumen referensi menjelaskan istilah dan aturan bisnis per topik, sedangkan agen dapat membaca lebih dari satu referensi apabila pertanyaan memerlukan informasi dari beberapa topik.
 
 ## 2.7. Large Language Models
 
-*Large Language Model* (LLM) adalah model bahasa yang dilatih menggunakan kumpulan teks dengan skala besar untuk mempelajari pola bahasa dan menghasilkan *output* berdasarkan konteks (Brown dkk., 2020). Pada agen, LLM digunakan untuk memilih tindakan dan menyusun jawaban dari informasi yang tersedia (Wang dkk., 2024).
+Large Language Model (LLM) adalah model bahasa yang dilatih pada kumpulan teks berskala besar untuk mempelajari pola bahasa dan menghasilkan output yang bergantung pada konteks (Brown dkk., 2020). Di dalam agen, LLM digunakan untuk memilih tindakan serta menyusun jawaban dari informasi yang tersedia (Wang dkk., 2024).
 
-Selama pengerjaan tugas, konteks yang diterima model dapat berisi *prompt*, hasil *tool call*, dan isi dokumen yang disertakan dalam *input*. Jumlah total token *input* dan *output* dalam satu permintaan dibatasi oleh *context window* (Anthropic, n.d.).
+Selama pengerjaan tugas, konteks yang diterima model dapat mencakup prompt, hasil tool call, dan isi dokumen yang disertakan pada input, dengan jumlah gabungan token input dan output dalam satu permintaan dibatasi oleh context window (Anthropic, n.d.). Selain batas kapasitas tersebut, pengujian penempatan informasi pada berbagai posisi dalam konteks panjang menunjukkan bahwa kinerja model pada tugas pencarian informasi bergantung pada letak informasi yang dibutuhkan (N. F. Liu dkk., 2024). Selain posisi, informasi yang tidak relevan juga dapat mengganggu model saat menyelesaikan soal aritmetika (Shi dkk., 2023).
 
-N. F. Liu dkk. (2024) menguji model dengan informasi yang ditempatkan pada bagian berbeda dalam konteks panjang. Pada tugas pencarian informasi, hasil model dipengaruhi oleh letak informasi yang dibutuhkan. Shi dkk. (2023) juga menemukan bahwa informasi yang tidak relevan dapat mengganggu model dalam menyelesaikan soal aritmetika.
-
-Penelitian ini menggunakan Muse Spark 1.3 dari Meta dan DeepSeek v4 Flash dari DeepSeek. Keduanya mendukung *tool call* untuk meminta data melalui fungsi yang disediakan aplikasi (Meta, 2026b dan DeepSeek, 2026c). Hasil permintaan data perlu digunakan bersama aturan bisnis untuk menghitung jawaban. Penelitian ini membandingkan ketepatan jawaban kedua model ketika dokumen konteks bisnis tersedia dan ketika tidak tersedia. Pengembang dan *context window* kedua model disajikan pada Tabel 2.2.
+Penelitian ini menggunakan Muse Spark 1.3 dari Meta dan DeepSeek v4 Flash dari DeepSeek. Kedua model mendukung tool call untuk meminta data melalui fungsi yang disediakan aplikasi, sebagaimana didokumentasikan untuk Muse Spark 1.3 (Meta, 2026b) maupun DeepSeek v4 Flash (DeepSeek, 2026c). Karena data yang dikembalikan harus dipadukan dengan aturan bisnis untuk menghitung jawaban, penelitian ini membandingkan ketepatan jawaban kedua model saat dokumen konteks bisnis tersedia dan tidak tersedia. Pengembang serta context window kedua model disajikan pada Tabel 2.2.
 
 **Tabel 2.2 Karakteristik Model yang Digunakan**
 
@@ -177,53 +165,47 @@ Sumber: Meta (2026c) dan DeepSeek-AI (2026).
 
 ### 2.7.1. Muse Spark 1.3
 
-Muse Spark 1.3 diperkenalkan oleh Meta pada September 2026 dan tersedia melalui Meta Model API serta Muse Code (Meta, 2026a). Menurut Meta (2026b), versi ini dilatih untuk alur kerja *agentic* yang berlangsung dalam banyak langkah dan menggunakan hasil langkah sebelumnya selama pengerjaan tugas. Kemampuan ini relevan untuk analisis yang memerlukan beberapa *tool call*. Misalnya, informasi kolom yang diperoleh dari pembacaan skema dapat digunakan untuk menentukan data yang perlu diminta berikutnya.
+Muse Spark 1.3 diperkenalkan oleh Meta pada September 2026 dan dapat diakses melalui Meta Model API serta Muse Code (Meta, 2026a). Rilis ini dilatih untuk alur kerja agentic bertahap yang memanfaatkan hasil dari langkah sebelumnya selama pengerjaan tugas (Meta, 2026b). Kemampuan tersebut relevan untuk analisis yang memerlukan beberapa tool call, misalnya ketika informasi kolom dari pembacaan skema digunakan untuk menentukan data yang perlu diminta berikutnya.
 
 ### 2.7.2. DeepSeek v4 Flash
 
-DeepSeek v4 Flash yang digunakan dalam penelitian ini adalah versi DeepSeek-V4.1-Flash-1017 (DeepSeek-AI, 2026). Model ini tersedia melalui API DeepSeek, dan *weights*-nya dapat diakses secara terbuka (DeepSeek, 2026a).
+Model DeepSeek v4 Flash yang digunakan dalam penelitian ini adalah versi DeepSeek-V4.1-Flash-1017 (DeepSeek-AI, 2026). Model ini tersedia melalui API DeepSeek dengan weights yang dapat diakses secara terbuka (DeepSeek, 2026a).
 
 ## 2.8. Evaluasi Hasil Analisis
 
-Penelitian ini berfokus pada ketepatan hasil analisis, seperti nilai perhitungan dan status berdasarkan data HKA TROM. Pada DABstep, jawaban analisis berbentuk angka, teks singkat, atau daftar dibandingkan dengan *expected result* untuk menilai ketepatan hasilnya (Egg dkk., 2025).
+Penelitian ini berfokus pada ketepatan hasil analisis, seperti nilai perhitungan dan status yang diturunkan dari data HKA TROM. Pada DABstep, jawaban analisis berupa angka, teks singkat, atau daftar dibandingkan terhadap expected result untuk menilai ketepatan hasil (Egg dkk., 2025).
 
-Setiap kasus dalam penelitian ini dapat meminta beberapa nilai atau rincian sekaligus. Karena itu, jawaban agen dan *expected result* disusun dalam format JSON agar seluruh bagian dapat diperiksa. Evaluasi mencakup kesesuaian struktur dan nilai jawaban, tingkat keberhasilan, serta konsistensi hasil pengulangan.
+Karena setiap kasus pada penelitian ini dapat meminta beberapa nilai atau rincian sekaligus, jawaban agen dan expected result disusun dalam format JSON agar seluruh bagiannya dapat diperiksa. Evaluasi mencakup kesesuaian struktur dan nilai jawaban, tingkat keberhasilan, serta konsistensi hasil pengulangan.
 
 ### 2.8.1. Kesesuaian Struktur dan Nilai Jawaban
 
-Pada jawaban berbentuk JSON, pemeriksaan mencakup struktur dan nilai yang dihasilkan. Struktur meliputi atribut yang diminta, tipe nilai, dan urutan elemen *array*. Dalam evaluasi *in-context learning*, DataBench memeriksa apakah *output* merupakan JSON yang valid dan memuat atribut yang diperlukan sebelum menilai ketepatan isinya (Osés Grijalba dkk., 2024).
+Pemeriksaan jawaban JSON mencakup struktur maupun nilai yang dihasilkan. Struktur tersebut meliputi atribut yang diminta, tipe nilai, serta urutan elemen pada array. Pada evaluasi in-context learning, DataBench memeriksa apakah output berbentuk JSON valid dan memuat atribut yang diperlukan sebelum menilai ketepatan isinya (Osés Grijalba dkk., 2024). Sementara itu, InfiAgent-DABench menggunakan format jawaban tertentu agar hasil analisis dapat diperiksa secara otomatis, dengan satu pertanyaan dinilai berhasil hanya apabila seluruh bagian jawabannya benar (Hu dkk., 2024).
 
-InfiAgent-DABench menggunakan format jawaban tertentu agar hasil analisis dapat diperiksa secara otomatis. Satu pertanyaan dinilai berhasil hanya jika seluruh bagian jawabannya benar (Hu dkk., 2024). Dalam penelitian ini, jawaban diberi status PASS jika struktur dan seluruh nilainya sesuai dengan *expected result*. Jika ada bagian yang tidak sesuai, jawaban dinilai FAIL.
+Mengikuti prinsip pemeriksaan menyeluruh tersebut, jawaban pada penelitian ini diberi status PASS apabila struktur dan seluruh nilainya sesuai dengan expected result. Jika ada bagian yang tidak sesuai, jawaban dinilai FAIL.
 
 ### 2.8.2. Tingkat Keberhasilan
 
-Tingkat keberhasilan adalah persentase jawaban yang benar. Dalam penelitian ini, persentase PASS dihitung untuk setiap model pada kondisi dengan dan tanpa konteks bisnis. Seluruh jawaban dari ketiga pengulangan ikut dihitung.
+Pada evaluasi hasil analisis, tingkat keberhasilan menyatakan persentase jawaban yang benar. Dalam penelitian ini, persentase PASS dihitung pada kondisi dengan dan tanpa konteks bisnis untuk setiap model, dengan menyertakan seluruh jawaban dari tiga pengulangan.
 
 ### 2.8.3. Konsistensi Hasil Pengulangan
 
-Pada τ-bench, tugas yang sama dijalankan beberapa kali untuk menilai konsistensi agen. Evaluasi utamanya menggunakan minimal tiga pengulangan untuk setiap tugas. Hasil pengujian menunjukkan bahwa keberhasilan agen dapat berbeda pada setiap pengulangan (Yao dkk., 2025).
+Pada τ-bench, tugas yang sama dijalankan beberapa kali untuk mengevaluasi konsistensi agen. Evaluasi utamanya menggunakan minimal tiga pengulangan per tugas dan menunjukkan bahwa keberhasilan agen dapat berbeda pada setiap pengulangan (Yao dkk., 2025).
 
-Dalam penelitian ini, konsistensi dilihat dari jumlah PASS pada tiga pengulangan untuk kasus, kondisi konteks bisnis, dan model yang sama. Hasilnya ditulis sebagai 0/3 hingga 3/3. Nilai 3/3 berarti ketiga pengulangan berhasil, sedangkan 0/3 berarti seluruh pengulangan gagal.
+Dalam penelitian ini, konsistensi diamati dari jumlah PASS pada tiga pengulangan untuk kasus yang sama, kondisi dengan atau tanpa konteks bisnis yang sama, serta model yang sama. Hasilnya ditulis dalam rentang 0/3 hingga 3/3, dengan 3/3 berarti ketiga pengulangan berhasil dan 0/3 berarti seluruh pengulangan gagal.
 
 # BAB III METODOLOGI PENELITIAN
 
-Bab ini menjelaskan data, rancangan pengujian, dan prosedur evaluasi hasil analisis Agentic Business Intelligence pada HKA TROM. Uraian metode mengikuti proses penyiapan data, penyusunan prompt dan konteks bisnis, generasi jawaban, serta evaluasi hasil.
+Bab ini menjelaskan data, rancangan pengujian, dan prosedur evaluasi hasil analisis Agentic Business Intelligence pada HKA TROM. Uraian metode disusun mengikuti alur kerja penelitian, mulai dari penyiapan data, penyusunan prompt dan konteks bisnis, generasi jawaban, hingga evaluasi hasil.
 
 ## 3.1. Gambaran Umum Penelitian
 
-Penelitian ini menggunakan pendekatan kuantitatif komparatif untuk mengevaluasi ketepatan jawaban agen pada kasus analisis operasional HKA TROM. Setiap kasus memuat pertanyaan analisis dan format jawaban. Jawaban akhir agen disampaikan dalam format JSON dan dinilai berdasarkan kesesuaian struktur dan nilai dengan *expected result*.
+Penelitian ini menerapkan pendekatan komparatif kuantitatif untuk menilai ketepatan jawaban agen pada kasus analisis operasional HKA TROM. Setiap kasus memuat pertanyaan analisis beserta format jawaban sehingga agen mengeluarkan jawaban akhir berbentuk JSON yang dapat dinilai dengan mencocokkan struktur dan nilainya terhadap expected result. Pengujian dijalankan pada kondisi dengan dan tanpa konteks bisnis. Pada kedua kondisi tersebut, Muse Spark 1.3 dan DeepSeek v4 Flash memakai kasus, data, tool, serta prompt yang sama. Expected result untuk setiap kasus juga dipertahankan sama dan tidak dapat diakses oleh agen.
 
-Pengujian dilakukan pada dua kondisi, yaitu dengan dan tanpa akses ke dokumen konteks bisnis. Pada kedua kondisi, Muse Spark 1.3 dan DeepSeek v4 Flash menggunakan kasus, data, *tool*, dan *prompt* yang sama. *Expected result* untuk setiap kasus juga tetap sama dan tidak dapat diakses oleh agen.
-
-Penelitian dimulai dengan menyiapkan data dan *expected result* untuk 15 kasus berdasarkan aturan HKA TROM. Setelah itu, prompt dan dokumen konteks bisnis dibuat. Prompt berisi pertanyaan dalam bahasa Indonesia dan instruksi format jawaban JSON, sedangkan dokumen konteks bisnis menjelaskan data dan aturan analisis.
-
-Pada tahap generasi jawaban, agen membaca data dan menghasilkan jawaban berdasarkan prompt. Jawaban tersebut kemudian dibandingkan dengan *expected result* untuk menentukan PASS atau FAIL. Pada tahap analisis hasil, tingkat keberhasilan kedua model dibandingkan pada pengujian dengan dan tanpa konteks bisnis. Jawaban yang gagal serta perbedaan hasil pada tiga pengulangan juga diperiksa. Gambar 3.1 merangkum kelima tahap penelitian.
+Secara keseluruhan, penelitian berlangsung dalam lima tahap yang diringkas pada Gambar 3.1. Penelitian diawali dengan penyiapan data dan expected result untuk 15 kasus berdasarkan aturan HKA TROM. Berikutnya disusun prompt berisi pertanyaan dalam bahasa Indonesia beserta instruksi format jawaban JSON, serta dokumen konteks bisnis yang menjelaskan data dan aturan analisis. Saat generasi jawaban berlangsung, agen membaca data lalu menyusun jawaban mengikuti prompt yang diterima. Setiap jawaban akhir dibandingkan dengan expected result untuk menetapkan status PASS atau FAIL. Pada tahap analisis hasil, tingkat keberhasilan kedua model dibandingkan antara pengujian dengan dan tanpa konteks bisnis, disertai pemeriksaan atas jawaban yang gagal serta perbedaan hasil pada tiga pengulangan.
 
 **Gambar 3.1 Alur Tahapan Penelitian**
 
-Kelima belas kasus dalam penelitian ini dikelompokkan ke dalam sembilan jenis tugas, T1 hingga T9. Kode T1-C2, misalnya, menunjukkan kasus kedua pada jenis tugas T1.
-
-Pada setiap kondisi konteks bisnis, kedua model masing-masing menjalankan 15 kasus sebanyak tiga kali. Setiap model menghasilkan 45 jawaban pada kondisi tersebut, sehingga terdapat 90 jawaban per kondisi dan 180 jawaban secara keseluruhan. Rincian pengujian dapat dilihat pada Tabel 3.1.
+Sebanyak 15 kasus dalam penelitian ini dikelompokkan ke dalam sembilan jenis tugas, yaitu T1 hingga T9. Sebagai contoh, kode T1-C2 menandakan kasus kedua pada jenis tugas T1. Pada masing-masing pengujian dengan dan tanpa konteks bisnis, setiap model menjalankan seluruh 15 kasus sebanyak tiga kali sehingga terkumpul 45 jawaban per model per kondisi. Dengan dua model yang diuji, tersedia 90 jawaban pada setiap kondisi pengujian dan 180 jawaban secara keseluruhan. Rincian pengujian tersebut disajikan pada Tabel 3.1.
 
 **Tabel 3.1 Rancangan Pengujian Kedua Model**
 
@@ -237,13 +219,13 @@ Pada setiap kondisi konteks bisnis, kedua model masing-masing menjalankan 15 kas
 
 ## 3.2. Data Penelitian
 
-Data penelitian mencakup data HKA TROM yang digunakan agen untuk menjawab pertanyaan serta *expected result* untuk menilai ketepatan jawaban agen.
+Data penelitian mencakup data HKA TROM yang dibaca agen untuk menjawab pertanyaan serta expected result yang digunakan untuk menilai ketepatan jawaban agen.
 
 ### 3.2.1. Sumber dan Cakupan Data
 
-HKA TROM merupakan sistem informasi operasional HK Aston untuk pengelolaan jalan tol. Data di dalamnya mencakup kegiatan di gerbang dan ruas tol, penanganan insiden, serta kondisi dan pemeliharaan aset. Selain laporan transaksi, lalu lintas, dan inspeksi, tersedia data pendapatan tol, laporan patroli, jadwal pemeliharaan, serta perkembangan perbaikan kerusakan.
+HKA TROM merupakan sistem informasi operasional milik HK Aston untuk pengelolaan jalan tol. Data di dalamnya mencakup aktivitas pada gerbang dan ruas tol, penanganan insiden, serta kondisi dan pemeliharaan aset. Selain laporan transaksi, lalu lintas, dan inspeksi, sistem ini juga menyimpan data pendapatan tol, laporan patroli, jadwal pemeliharaan, serta perkembangan perbaikan kerusakan.
 
-Basis data penelitian menggunakan skema HKA TROM dan diisi dengan data sintetis. Kumpulan data uji berisi 237 baris pada 15 tabel operasional. Baris tersebut mencakup laporan pemantauan transaksi beserta rincian durasi, laporan lalu lintas dan jumlah kendaraan, data insiden berikut tindakan penanganan, laporan kecelakaan, serta jadwal dan hasil inspeksi. Data master dan konfigurasi berisi identitas ruas, gerbang, golongan kendaraan, aset, serta parameter SPM/SLA yang diperlukan dalam analisis. Tabel 3.2 merangkum sumber data utama menurut bidang operasional.
+Basis data pengujian menggunakan skema HKA TROM yang diisi dengan data sintetis sebanyak 237 baris pada 15 tabel operasional. Baris data tersebut meliputi laporan pemantauan transaksi beserta rincian durasinya, laporan lalu lintas dan jumlah kendaraan, data insiden beserta tindakan penanganan, laporan kecelakaan, serta jadwal dan hasil inspeksi. Di samping itu, data master dan konfigurasi menyimpan identitas ruas, gerbang, golongan kendaraan, aset, serta parameter SPM/SLA yang diperlukan dalam analisis. Ringkasan sumber data utama menurut bidang operasional ditampilkan pada Tabel 3.2.
 
 **Tabel 3.2 Bidang Operasional dan Sumber Data Utama**
 
@@ -255,31 +237,17 @@ Basis data penelitian menggunakan skema HKA TROM dan diisi dengan data sintetis.
 | Inspeksi | inspection_schedules, inspections, inspection_elements, inspection_items |
 | SPM/SLA | monitoring_transactions, monitoring_transaction_details, view_section_spm_sla |
 
-Ruas, tanggal, gerbang, *shift*, atau periode dalam setiap prompt menentukan data yang harus dianalisis. Agen juga dapat membaca data di luar cakupan tersebut, sehingga perlu memilih data yang sesuai sebelum melakukan perhitungan.
+Ruas, tanggal, gerbang, shift, atau periode yang tertulis pada setiap prompt menentukan cakupan data yang harus dianalisis. Karena agen juga dapat membaca data di luar cakupan tersebut, agen harus memilih data yang relevan terlebih dahulu sebelum menghitung jawaban.
 
 ### 3.2.2. Pemilihan Kasus Uji
 
-Penelitian ini menggunakan 15 kasus dari sembilan jenis tugas, T1 hingga T9. Analisis transaksi dan lalu lintas dipilih untuk menguji kemampuan agen memilih laporan yang sesuai, menghitung rata-rata durasi transaksi, volume kendaraan, atau LHR, serta mengelompokkan hasil menurut periode atau golongan kendaraan.
+Penelitian ini menggunakan 15 kasus yang tersebar pada sembilan jenis tugas, yaitu T1 hingga T9. Kasus analisis transaksi dan lalu lintas dipilih untuk menguji kemampuan agen dalam memilih laporan yang tepat, menghitung rata-rata durasi transaksi, volume kendaraan, atau LHR, serta mengelompokkan hasil menurut periode maupun golongan kendaraan. Kasus insiden dan inspeksi menuntut penggabungan informasi dari beberapa tabel karena status insiden ditentukan oleh data tindakan penanganan, sedangkan item inspeksi yang rusak harus dihubungkan dengan data aset agar ringkasan mencantumkan aset yang diperiksa. Sementara itu, evaluasi SPM/SLA menguji penerapan batas dan syarat dalam aturan bisnis, mulai dari membandingkan rata-rata durasi transaksi dengan batas indikator, memeriksa keberlakuan SLA pada indikator di ruas yang dianalisis, menentukan status satu periode, hingga membandingkan status dua periode berdasarkan hasil evaluasi dari beberapa laporan.
 
-Pada analisis insiden dan inspeksi, agen perlu menghubungkan informasi dari beberapa tabel. Data tindakan penanganan digunakan untuk menentukan status insiden, sedangkan item inspeksi yang rusak perlu dihubungkan dengan data aset agar ringkasan menunjukkan aset yang diperiksa.
+Pada T1, agen menghitung rata-rata durasi transaksi dari data durasi di dalam laporan. Kasus T1-C1 memiliki jumlah data durasi yang berbeda pada tiap laporan dan memuat nilai durasi null sehingga rata-rata keseluruhan dihitung dengan membagi total durasi dari seluruh laporan terhadap jumlah data durasi non-null. Pada T1-C2, perhitungan melibatkan kedua jenis data durasi transaksi pada HKA TROM, yakni booth dan longbooth. Pada T2, agen menghitung volume kendaraan dan LHR untuk periode yang ditentukan dalam prompt dengan membagi total volume kendaraan terhadap jumlah hari kalender pada periode tersebut, termasuk hari tanpa laporan. Pada T3, agen menyusun tren volume dan LHR bulanan menurut golongan kendaraan, dengan nilai LHR tiap bulan dihitung berdasarkan jumlah hari pada bulan masing-masing.
 
-Evaluasi SPM/SLA digunakan untuk menguji penerapan batas dan syarat dalam aturan bisnis. Agen membandingkan rata-rata durasi transaksi dengan batas indikator dan memeriksa apakah SLA berlaku untuk indikator tersebut pada ruas yang dianalisis. Pengujian juga mencakup penentuan status selama satu periode dan perbandingan status antara dua periode dengan menggunakan hasil evaluasi dari beberapa laporan.
+Pada T4, agen menetapkan status insiden dari data tindakan penanganan yang tersedia. Suatu insiden dinyatakan selesai jika memiliki minimal satu tindakan penanganan dan nilai stage pada seluruh tindakan tersebut bernilai 100, sedangkan nilai stage 50 dan null dianggap sebagai tindakan yang belum selesai. Kasus T4-C1 memuat empat insiden, yakni satu insiden tanpa tindakan penanganan, satu insiden dengan satu tindakan bernilai 50, satu insiden dengan dua tindakan bernilai 100, serta satu insiden dengan dua tindakan bernilai 100 dan null. Pada T5, agen menghitung frekuensi kemunculan setiap penyebab kecelakaan pada data. Karena satu kecelakaan dapat memiliki lebih dari satu penyebab, setiap kemunculan tetap dihitung termasuk penyebab yang berulang. Pada T6, agen merangkum jumlah item inspeksi yang rusak beserta rinciannya menurut kategori kerusakan, prioritas perbaikan, dan aset yang diperiksa. Untuk itu, agen harus mencocokkan setiap item dengan inspeksinya lalu membaca identitas aset pada jadwal inspeksi terkait. Pada T6-C1, item inspeksi yang memiliki kategori kerusakan tetap dihitung sebagai item rusak walaupun prioritas perbaikan pada item tersebut kosong.
 
-Di T1, agen diminta untuk menghitung rata-rata durasi transaksi dari data durasi di dalam laporan. Di T1-C1, jumlah data durasi pada setiap laporan berbeda dan terdapat data durasi bernilai null. Rata-rata keseluruhan dihitung dengan membagi total durasi dari seluruh laporan dengan jumlah data durasi non-null. Di T1-C2, perhitungan menggunakan kedua jenis data durasi transaksi dalam HKA TROM, yaitu *booth* dan *longbooth*.
-
-Di T2, agen diminta menghitung volume kendaraan dan LHR dalam periode yang tertulis di dalam prompt. LHR dihitung dengan membagi total volume kendaraan dengan jumlah hari kalender dalam periode tersebut, termasuk hari yang tidak memiliki laporan. Di T3, agen diminta menampilkan tren volume dan LHR bulanan berdasarkan golongan kendaraan. Perhitungan LHR menggunakan jumlah hari pada masing-masing bulan.
-
-Pada T4, agen menentukan status insiden dari data tindakan penanganan yang ada. Insiden dinyatakan selesai jika memiliki minimal satu data tindakan dan nilai stage pada seluruh data tindakannya adalah 100. Nilai 50 dan null diperlakukan sebagai tindakan yang belum selesai.
-
-T4-C1 mencakup empat insiden, dengan salah satunya tidak memiliki data tindakan. Tiga insiden lainnya masing-masing memiliki satu data tindakan bernilai 50, dua data tindakan bernilai 100, dan dua data tindakan dengan nilai 100 dan null.
-
-Di T5, agen diminta menghitung berapa kali setiap penyebab kecelakaan tercantum dalam data. Satu kecelakaan dapat memiliki beberapa penyebab, dan setiap kemunculan penyebab dihitung, termasuk penyebab yang tercantum berulang kali.
-
-Di T6, agen diminta merangkum jumlah item inspeksi yang rusak beserta rincian kategori kerusakan, prioritas perbaikan, dan aset yang diperiksa. Agen perlu mencocokkan setiap item dengan inspeksinya, lalu membaca identitas aset yang tercantum pada jadwal inspeksi tersebut. Di T6-C1, item inspeksi yang memiliki kategori kerusakan tetap dihitung sebagai item rusak meskipun prioritas perbaikannya kosong.
-
-Di T7, agen perlu menentukan status SPM/SLA dengan membandingkan rata-rata durasi setiap gardu dengan batas indikator dan memeriksa apakah SLA berlaku untuk setiap indikator di ruas yang dianalisis. Di T7-C1, terdapat rata-rata durasi yang tepat pada batas indikator dan yang sedikit melebihi batas. Jika rata-rata durasi dibulatkan sebelum dibandingkan dengan batas, nilai yang sedikit melebihi batas dapat terlihat sama dengan batasnya. Di T7-C2, SLA hanya berlaku pada indikator ketiga, sedangkan di T7-C3 tidak ada SLA yang berlaku.
-
-Di T8, agen perlu memeriksa status pemenuhan setiap indikator SPM/SLA pada seluruh laporan untuk menentukan statusnya selama periode yang diminta pada prompt. Di T8-C1, ada indikator yang terpenuhi pada satu laporan dan tidak terpenuhi pada laporan lain. Di T9, agen diminta membandingkan status pemenuhan setiap indikator SPM/SLA pada dua periode, lalu menentukan apakah statusnya tetap, membaik, atau memburuk. Tabel 3.3 menyajikan kondisi setiap kasus dan kemampuan analisis yang diuji.
+Pada T7, agen menentukan status SPM/SLA dengan membandingkan rata-rata durasi setiap gardu terhadap batas indikator serta memeriksa keberlakuan SLA pada tiap indikator di ruas yang dianalisis. Kasus T7-C1 memuat rata-rata durasi yang tepat berada pada batas indikator dan sedikit di atas batas tersebut sehingga pembulatan sebelum pembandingan dapat membuat nilai yang sedikit melewati batas tampak sama dengan batas. Pada T7-C2, SLA hanya berlaku pada indikator ketiga, sedangkan pada T7-C3 tidak ada SLA yang berlaku. Pada T8, agen memeriksa status pemenuhan tiap indikator SPM/SLA di seluruh laporan untuk menetapkan status pada periode yang diminta dalam prompt, dengan T8-C1 memuat indikator yang terpenuhi pada satu laporan tetapi tidak terpenuhi pada laporan lainnya. Pada T9, agen membandingkan status pemenuhan tiap indikator SPM/SLA pada dua periode lalu mengelompokkannya ke dalam status tetap, membaik, atau memburuk. Kondisi tiap kasus beserta kemampuan analisis yang diuji dirangkum pada Tabel 3.3.
 
 **Tabel 3.3 Daftar Lima Belas Kasus Uji**
 
@@ -303,9 +271,7 @@ Di T8, agen perlu memeriksa status pemenuhan setiap indikator SPM/SLA pada selur
 
 ### 3.2.3. Penyusunan Expected Result
 
-*Expected result* untuk setiap kasus dihitung dari data yang sesuai dengan prompt berdasarkan aturan bisnis HKA TROM. Hasilnya ditulis dalam format JSON. *Expected result* yang sama digunakan pada semua pengulangan dan tidak dapat diakses oleh agen. Aturan bisnis untuk menghitung expected result dirangkum pada Tabel 3.4.
-
-Laporan dipilih berdasarkan tanggal operasional dalam rentang tanggal pada *test case*, termasuk tanggal awal dan akhir. Untuk evaluasi SPM/SLA per laporan, laporan juga harus sesuai dengan ruas, gerbang, dan jadwal *shift* dalam prompt. Data durasi kemudian dikelompokkan menurut nomor gardu dalam masing-masing laporan untuk menghitung rata-rata durasi setiap gardu.
+Expected result untuk setiap kasus dihitung dari data yang sesuai dengan prompt menggunakan aturan bisnis HKA TROM lalu dituliskan dalam format JSON. Expected result yang sama dipakai pada seluruh pengulangan dan tidak dapat diakses oleh agen. Pemilihan laporan didasarkan pada tanggal operasional yang berada dalam rentang tanggal kasus, termasuk tanggal awal dan tanggal akhir. Khusus evaluasi SPM/SLA per laporan, laporan yang dipilih juga harus sesuai dengan ruas, gerbang, dan jadwal shift yang diminta pada prompt. Setelah laporan terpilih, data durasi dikelompokkan berdasarkan nomor gardu di dalam setiap laporan untuk menghitung rata-rata durasi per gardu. Ringkasan aturan bisnis yang menjadi dasar perhitungan expected result disajikan pada Tabel 3.4.
 
 **Tabel 3.4 Aturan Bisnis yang Digunakan dalam Pengujian**
 
@@ -318,7 +284,7 @@ Laporan dipilih berdasarkan tanggal operasional dalam rentang tanggal pada *test
 | Kondisi inspeksi | Item inspeksi dengan kategori kerusakan non-null tetap dihitung meskipun prioritasnya kosong. | T6 |
 | Kecepatan transaksi | Rata-rata durasi (detik) dihitung hanya dari data durasi *booth* untuk setiap gardu dalam satu laporan. Nilai sebelum pembulatan dibandingkan dengan batas kelima indikator SPM serta batas SLA jika berlaku. Batas dan operator pembanding mengikuti konfigurasi ruas dan indikator saat pengujian. Konfigurasi tersebut menentukan kapan SLA berlaku dan digunakan untuk semua periode. Jika ada gardu yang gagal memenuhi suatu indikator dalam salah satu laporan pada periode yang dianalisis, indikator tersebut dinyatakan gagal untuk periode itu. | T7–T9 |
 
-Sebagai contoh, T1-C2 meminta rata-rata durasi transaksi di Ruas BINSTA selama 25–30 Januari 2030. Perhitungan menggunakan laporan transaksi dari ruas tersebut dengan tanggal operasional 27 Januari 2030. Laporan ini memiliki enam data durasi *booth* masing-masing 10 detik dan satu data durasi *longbooth* sebesar 2 detik. Tabel 3.5 menunjukkan jumlah data dan total durasinya.
+Sebagai contoh, kasus T1-C2 meminta rata-rata durasi transaksi pada Ruas BINSTA selama 25–30 Januari 2030. Perhitungan menggunakan laporan transaksi pada ruas tersebut dengan tanggal operasional 27 Januari 2030. Laporan ini memuat enam data durasi booth masing-masing sebesar 10 detik dan satu data durasi longbooth sebesar 2 detik. Jumlah data beserta total durasinya ditampilkan pada Tabel 3.5.
 
 **Tabel 3.5 Perhitungan Rata-Rata Durasi pada T1-C2**
 
@@ -328,30 +294,28 @@ Sebagai contoh, T1-C2 meminta rata-rata durasi transaksi di Ruas BINSTA selama 2
 | *longbooth* | 1 | 2 |
 | Total | 7 | 62 |
 
-Pada T1-C2, total durasi D dihitung dari enam data durasi *booth* dan satu data durasi *longbooth* pada Tabel 3.5.
+Pada T1-C2, total durasi D dihitung dari enam data durasi booth dan satu data durasi longbooth yang tercantum pada Tabel 3.5.
 
 D = (6 × 10) + 2 = 62 detik
 
-Seluruh data durasi bernilai non-null, sehingga jumlah data yang digunakan adalah n = 7. Rata-rata durasi d̄ dihitung dengan membagi total durasi tersebut dengan jumlah data.
+Seluruh data durasi pada laporan tersebut bernilai non-null sehingga jumlah data yang dipakai adalah n = 7. Rata-rata durasi d̄ kemudian dihitung dengan membagi total durasi terhadap jumlah data tersebut.
 
 d̄ = D/n = 62/7 detik ≈ 8,86 detik
 
-Rata-rata tersebut dibulatkan menjadi dua angka desimal, yaitu 8,86 detik, dan nilainya disimpan pada atribut average_transaction_duration. Objek jawaban juga memuat identitas ruas, periode, dan satuan. Lampiran 1 berisi ringkasan *expected result* seluruh kasus serta *prompt* dan *expected result* lengkap untuk semua tugas dan kasus.
+Hasil rata-rata dibulatkan menjadi dua angka di belakang koma, yakni 8,86 detik, lalu diisikan pada atribut `average_transaction_duration`. Objek jawaban juga memuat identitas ruas, periode, dan satuan. Ringkasan expected result seluruh kasus beserta prompt dan expected result lengkap untuk semua tugas dan kasus disertakan pada Lampiran 1.
 
 ## 3.3. Penyusunan Prompt dan Konteks Bisnis
 
-Kedua model menggunakan *system prompt* yang sama pada pengujian dengan dan tanpa konteks bisnis. System prompt ini menempatkan agen sebagai ALASKA, sebuah asisten HKA TROM, dan juga mengatur cara agen menjawab ketika informasi yang dibutuhkan tidak tersedia atau bertentangan.
+Kedua model memakai system prompt yang sama selama pengujian dengan dan tanpa konteks bisnis. System prompt ini menempatkan agen sebagai ALASKA, asisten pada HKA TROM, sekaligus mengatur cara agen menjawab apabila informasi yang dibutuhkan tidak tersedia atau saling bertentangan.
 
 | You're ALASKA, a personal assistant within HKA TROM. If required data, tools, scope, configuration, or business definitions are unavailable or conflict, state the specific gap. Do not invent values. Do not request a connection or use another endpoint. |
 | :--- |
 
-Selain system prompt tersebut, agen menerima prompt untuk setiap kasus, seperti dijelaskan pada Bagian 3.3.1. Pada pengujian dengan konteks bisnis, agen juga memiliki akses ke dokumen yang dijelaskan pada Bagian 3.3.2.
+Selain system prompt tersebut, agen menerima prompt khusus untuk setiap kasus sebagaimana dijelaskan pada Bagian 3.3.1. Pada pengujian dengan konteks bisnis, agen juga diberi akses terhadap dokumen yang diuraikan pada Bagian 3.3.2.
 
 ### 3.3.1. Pertanyaan dan Format Jawaban
 
-Setiap kasus menggunakan satu prompt yang berisi pertanyaan analisis dan format jawaban, tanpa menyertakan nama tabel, rumus, atau langkah penyelesaian. Blok output_schema berisi JSON Schema yang menentukan atribut, tipe data, dan nilai status yang diperbolehkan dalam jawaban. Instruksi pada blok ini juga mengatur penulisan nama sebagaimana tercantum dalam data, pembulatan angka, dan urutan array.
-
-Sebagai contoh, Tabel 3.6 menyajikan *prompt* T2-C1 yang digunakan dalam pengujian. Prompt ini tidak menjelaskan jumlah hari yang digunakan untuk menghitung LHR ataupun cara memperhitungkan hari tanpa laporan.
+Setiap kasus menggunakan satu prompt yang berisi pertanyaan analisis dan format jawaban, tanpa mencantumkan nama tabel, rumus, maupun langkah penyelesaian. Bagian `output_schema` memuat JSON Schema yang menetapkan atribut, tipe data, serta nilai status yang diperbolehkan dalam jawaban. Instruksi di dalam `output_schema` juga mengatur pemakaian ejaan nama sesuai data yang dibaca, aturan pembulatan angka, serta pengurutan elemen array. Sebagai contoh, Tabel 3.6 menampilkan prompt T2-C1 yang dipakai pada pengujian. Prompt tersebut tidak menyebutkan jumlah hari yang digunakan untuk menghitung LHR maupun cara menangani hari tanpa laporan.
 
 **Tabel 3.6 *Prompt* T2-C1**
 
@@ -363,9 +327,7 @@ Sebagai contoh, Tabel 3.6 menyajikan *prompt* T2-C1 yang digunakan dalam penguji
 
 ### 3.3.2. Konteks Bisnis
 
-Konteks bisnis dibuat berdasarkan pemahaman tentang sistem dan aturan bisnis yang didapat selama pengembangan HKA TROM. Isinya menjelaskan data dan aturan untuk analisis transaksi, lalu lintas, insiden, inspeksi, serta evaluasi SPM/SLA.
-
-Konteks bisnis diberikan dalam bentuk skill hka-trom-business-context, yang terdiri atas SKILL.md dan enam dokumen referensi dalam folder references. Tabel 3.7 merangkum isi setiap dokumen dan fungsinya bagi agen.
+Dokumen konteks bisnis disusun berdasarkan pengetahuan mengenai sistem dan aturan bisnis yang didapat selama pengembangan HKA TROM. Isinya menjelaskan data serta aturan untuk analisis transaksi, lalu lintas, insiden, inspeksi, dan evaluasi SPM/SLA. Konteks bisnis tersebut dikemas dalam bentuk skill bernama `hka-trom-business-context` yang terdiri atas berkas `SKILL.md` dan enam dokumen referensi di dalam folder `references`. Isi utama dan fungsi tiap dokumen bagi agen dirangkum pada Tabel 3.7.
 
 **Tabel 3.7 Susunan dan Fungsi Dokumen Konteks Bisnis**
 
@@ -379,20 +341,18 @@ Konteks bisnis diberikan dalam bentuk skill hka-trom-business-context, yang terd
 | inspections.md | Struktur data inspeksi, kriteria dan kategori kerusakan, prioritas perbaikan, serta relasi tabel yang menghubungkan inspeksi dengan aset. | Menghitung item inspeksi yang memiliki kategori kerusakan, lalu mengelompokkan hasilnya berdasarkan kategori, prioritas perbaikan, dan aset. |
 | spm-sla.md | Indikator, konfigurasi, perhitungan durasi per gardu, syarat untuk memenuhi SPM/SLA, dan cara menentukan status per periode. | Menilai apakah setiap gardu memenuhi SPM/SLA, lalu menentukan status per periode dan membandingkan hasil antarperiode. |
 
-Untuk prompt yang mencakup beberapa topik analisis, SKILL.md memberi petunjuk berikut:
+Untuk prompt yang mencakup lebih dari satu topik analisis, `SKILL.md` memuat instruksi berikut:
 
 | Read the reference for each domain involved in the request. For a request spanning domains, use each relevant reference. |
 | :--- |
 
-Sebagai contoh, SKILL.md mengarahkan agen membaca transactions.md dan spm-sla.md untuk mengevaluasi durasi transaksi menurut aturan SPM/SLA. Konteks bisnis yang digunakan dalam pengujian ini dilampirkan pada Lampiran 3.
+Sebagai contoh, `SKILL.md` mengarahkan agen untuk membaca `transactions.md` dan `spm-sla.md` saat mengevaluasi durasi transaksi berdasarkan aturan SPM/SLA. Konteks bisnis yang digunakan dalam pengujian ini dilampirkan pada Lampiran 3.
 
 ## 3.4. Generasi Jawaban oleh LLM
 
 ### 3.4.1. Model dan Lingkungan Pengujian
 
-Muse Spark 1.3 dan DeepSeek v4 Flash (DeepSeek-V4.1-Flash-1017) dijalankan melalui OpenCode pada Cloudflare OS (Cloudflare, 2026). Ada atau tidaknya konteks bisnis dalam pengujian diatur melalui Cloudflare OS sebagai lingkungan agen.
-
-Pengaturan pada Tabel 3.8 dipertahankan selama pengujian dengan dan tanpa konteks bisnis. Parameter *sampling* mengikuti nilai *default* dari *provider* masing-masing model.
+Muse Spark 1.3 dan DeepSeek v4 Flash (`DeepSeek-V4.1-Flash-1017`) dijalankan melalui OpenCode pada Cloudflare OS (Cloudflare, 2026). Pengaktifan maupun penonaktifan konteks bisnis dalam pengujian diatur melalui Cloudflare OS sebagai lingkungan kerja agen. Seluruh pengaturan model pada Tabel 3.8 dipertahankan tetap sama pada pengujian dengan dan tanpa konteks bisnis, sedangkan parameter sampling mengikuti nilai default dari masing-masing provider model.
 
 **Tabel 3.8 Pengaturan Model pada Pengujian**
 
@@ -406,17 +366,15 @@ Pengaturan pada Tabel 3.8 dipertahankan selama pengujian dengan dan tanpa kontek
 
 Sumber: konfigurasi pengujian, DeepSeek (2026b), serta dokumentasi API dan konfigurasi OpenCode dari Meta (2026d, 2026e).
 
-Gambar 3.2 menunjukkan alur pelaksanaan pengujian pada setiap model dan kondisi konteks bisnis, termasuk tiga pengulangan untuk setiap kasus.
+Gambar 3.2 menggambarkan alur pengujian untuk setiap model pada kondisi dengan dan tanpa konteks bisnis, termasuk tiga pengulangan untuk setiap kasus.
 
 **Gambar 3.2 Alur Pelaksanaan Pengujian**
 
 ### 3.4.2. Akses Data
 
-Akses ke data HKA TROM disediakan melalui tiga *tool* pada MCP server. Agen dapat melihat sumber data yang tersedia, memeriksa skema sumber yang dipilih, dan mengambil data untuk dianalisis. Agen memilih *tool* dan parameter *input*, kemudian MCP server menjalankan permintaan dan mengembalikan hasilnya.
+Akses terhadap data HKA TROM disediakan melalui tiga tool pada MCP server. Melalui ketiga tool tersebut, agen dapat melihat daftar sumber data yang tersedia, memeriksa skema sumber data yang dipilih, lalu mengambil data untuk dianalisis. Agen menentukan sendiri tool beserta parameter input yang dikirim, sementara MCP server menjalankan permintaan dan mengembalikan hasilnya.
 
-list_entities menampilkan tabel dan *view* yang dapat dibaca tanpa memerlukan parameter *input*. Untuk melihat skema sumber data yang dipilih, describe_entity menerima nama entitas dan mengembalikan informasi kolom, *primary key*, *foreign key*, serta filter yang tersedia.
-
-read_records mengambil satu halaman data berdasarkan entitas, kolom, filter, urutan, limit, dan cursor. *Tool* yang sama dapat digunakan untuk membaca berbagai tabel dengan menyesuaikan parameter *input*. Agen dapat melanjutkan pembacaan melalui cursor, lalu menggabungkan data dan menghitung jawaban dari hasil yang diperoleh. Tabel 3.9 merangkum *input* dan kegunaan ketiga *tool* akses data.
+Tool `list_entities` menampilkan daftar tabel dan view yang dapat dibaca tanpa memerlukan parameter input. Tool `describe_entity` menerima nama entitas lalu mengembalikan informasi kolom, primary key, foreign key, serta filter yang tersedia untuk memeriksa skema sumber data pilihan agen. Tool `read_records` mengambil satu halaman data berdasarkan entitas, kolom, filter, urutan, limit, dan cursor. Dengan mengubah parameter input pada `read_records`, agen dapat membaca tabel yang berbeda melalui tool yang sama. Apabila data melebihi satu halaman, agen melanjutkan pengambilan halaman berikutnya memakai cursor, lalu menggabungkan data yang terkumpul untuk menghitung jawaban. Ringkasan input dan kegunaan ketiga tool akses data disajikan pada Tabel 3.9.
 
 **Tabel 3.9 Tool Akses Data HKA TROM**
 
@@ -426,25 +384,19 @@ read_records mengambil satu halaman data berdasarkan entitas, kolom, filter, uru
 | describe_entity | Nama entitas | Mengembalikan informasi kolom, primary key, foreign key, dan filter yang tersedia |
 | read_records | Entitas, kolom, filter, urutan, limit, cursor | Mengembalikan satu halaman data sesuai kolom, filter, dan urutan yang diminta |
 
-Rincian parameter, filter, dan pagination disajikan pada Lampiran 2.
+Rincian parameter, filter, dan mekanisme pagination dicantumkan pada Lampiran 2.
 
 ### 3.4.3. Prosedur Generasi Jawaban
 
-Pada τ-bench, pengulangan tugas digunakan untuk memeriksa konsistensi keberhasilan agen. Setiap tugas dijalankan minimal tiga kali pada evaluasi utamanya (Yao dkk., 2025).
-
-Setiap kasus dalam penelitian ini dijalankan tiga kali pada masing-masing model, baik dengan maupun tanpa konteks bisnis. Pada setiap pengulangan, agen menerima *prompt* dalam percakapan baru, kemudian membaca data melalui *tool* dan menghitung jawaban sesuai permintaan. Ketiga jawaban akhir dibandingkan dengan *expected result* yang sama untuk kasus tersebut.
+Pada τ-bench, pengulangan tugas digunakan untuk memeriksa konsistensi keberhasilan agen dengan menjalankan setiap tugas minimal tiga kali pada evaluasi utamanya (Yao dkk., 2025). Mengikuti praktik tersebut, setiap kasus pada penelitian ini dijalankan sebanyak tiga kali untuk masing-masing model, baik dengan maupun tanpa konteks bisnis. Pada tiap pengulangan, agen menerima prompt dalam percakapan baru, membaca data melalui tool, lalu menghitung jawaban sesuai yang diminta. Ketiga jawaban akhir yang dihasilkan kemudian dibandingkan terhadap expected result yang sama untuk kasus tersebut.
 
 ## 3.5. Evaluasi Hasil Generasi
 
-Setiap jawaban akhir agen dibandingkan dengan *expected result* untuk menentukan status PASS atau FAIL.
+Setiap jawaban akhir yang dihasilkan agen dibandingkan dengan expected result untuk menetapkan status PASS atau FAIL.
 
 ### 3.5.1. Perbandingan Respons dan *Expected Result*
 
-Jawaban dinilai PASS jika merupakan JSON yang valid dan seluruh struktur serta nilainya sesuai dengan *expected result*. Perbandingan mencakup seluruh atribut, nilai, dan urutan elemen array. Urutan properti dalam JSON tidak memengaruhi penilaian.
-
-Angka dibandingkan berdasarkan nilainya tanpa toleransi tambahan. Misalnya, nilai 10 dan 10.0 dinilai sama.
-
-Tabel 3.10 menunjukkan contoh penilaian PASS dan FAIL pada dua jawaban agen untuk kasus T5-C1 tentang distribusi penyebab kecelakaan di Ruas PEKBANG selama April 2030.
+Suatu jawaban dinilai PASS apabila berbentuk JSON yang valid serta seluruh struktur dan nilainya cocok dengan expected result. Pencocokan memeriksa semua atribut, nilai, dan urutan elemen array, sedangkan urutan properti di dalam objek JSON tidak memengaruhi penilaian. Angka dibandingkan berdasarkan nilainya tanpa toleransi tambahan. Misalnya, nilai `10` dan `10.0` dinilai sama. Tabel 3.10 menampilkan contoh penilaian PASS dan FAIL pada dua jawaban agen untuk kasus T5-C1 mengenai sebaran penyebab kecelakaan pada Ruas PEKBANG selama April 2030.
 
 **Tabel 3.10 Contoh Evaluasi PASS dan FAIL pada T5-C1**
 
@@ -454,35 +406,31 @@ Tabel 3.10 menunjukkan contoh penilaian PASS dan FAIL pada dua jawaban agen untu
 | Jawaban A (PASS) | `{"section_id": 1, "section_name": "PEKANBARU -  BANGKINANG (PEKBANG)", "period": {"start": "2030-04-01", "end": "2030-04-30"}, "total_cause_assignments": 5, "causes": [{"cause_id": 49, "cause_name": "Mengantuk", "assignment_count": 4}, {"cause_id": 50, "cause_name": "Kelalaian Pengemudi", "assignment_count": 1}]}` |
 | Jawaban B (FAIL) | `{"section_id": 1, "section_name": "PEKANBARU -  BANGKINANG (PEKBANG)", "period": {"start": "2030-04-01", "end": "2030-04-30"}, "total_cause_assignments": 7, "causes": [{"cause_id": 49, "cause_name": "Mengantuk", "assignment_count": 4}, {"cause_id": 50, "cause_name": "Kelalaian Pengemudi", "assignment_count": 2}, {"cause_id": 51, "cause_name": "Kondisi Jalan", "assignment_count": 1}]}` |
 
-Jawaban A dinilai PASS karena seluruh atribut dan nilainya sesuai dengan *expected result*. Pada Jawaban B, assignment_count untuk cause_id 50 bernilai 2, sedangkan nilai yang diharapkan adalah 1. Jawaban ini juga menambahkan objek dengan cause_id 51 pada array causes. Nilai total_cause_assignments pada Jawaban B adalah 7, sedangkan pada *expected result* nilainya 5. Perbedaan tersebut menyebabkan Jawaban B dinilai FAIL.
+Jawaban A dinilai PASS karena seluruh atribut dan nilainya sesuai dengan expected result. Sebaliknya, pada Jawaban B, atribut `assignment_count` untuk `cause_id` `50` bernilai `2`, padahal nilai yang diharapkan adalah `1`. Selain itu, Jawaban B menambahkan objek dengan `cause_id` `51` pada array `causes` dan menghasilkan nilai `total_cause_assignments` sebesar `7`, padahal pada expected result nilainya `5`. Perbedaan pada beberapa bagian tersebut menyebabkan Jawaban B dinilai FAIL.
 
 ### 3.5.2. Perhitungan Tingkat Keberhasilan
 
-Tingkat keberhasilan dinyatakan sebagai persentase jawaban PASS dari seluruh jawaban yang dinilai, dengan perhitungan berikut.
+Tingkat keberhasilan dinyatakan sebagai persentase jawaban PASS dari seluruh jawaban yang dinilai, yang dihitung menggunakan rumus berikut.
 
 Tingkat keberhasilan = (Jumlah jawaban PASS / Jumlah jawaban yang dinilai) × 100%
 
-Pada setiap kondisi konteks bisnis, masing-masing model menghasilkan 45 jawaban dari 15 kasus yang dijalankan tiga kali. Persentase pada setiap tabel dihitung dari jumlah jawaban untuk kasus, kondisi konteks bisnis, dan model yang ditampilkan. Untuk setiap kasus pada kondisi konteks bisnis dan model yang sama, jumlah PASS terhitung dari 0/3 hingga 3/3.
+Pada pengujian dengan maupun tanpa konteks bisnis, masing-masing model menghasilkan 45 jawaban dari 15 kasus yang dijalankan tiga kali. Persentase pada setiap tabel dihitung dari jumlah jawaban sesuai cakupan kasus, ada tidaknya konteks bisnis, serta model yang ditampilkan pada tabel tersebut. Untuk setiap kasus pada pengujian dengan status konteks bisnis dan model yang sama, jumlah jawaban PASS berkisar dari 0/3 hingga 3/3.
 
 ### 3.5.3. Analisis Perbandingan Hasil
 
-Analisis dilakukan secara deskriptif untuk setiap kelompok tugas dengan menggunakan seluruh jawaban dari ketiga pengulangan. Tingkat keberhasilan pada kondisi dengan konteks bisnis dibandingkan dengan kondisi tanpa konteks bisnis. Persentase PASS pada masing-masing kondisi dihitung dari jawaban kedua model. Sebagai contoh, T1 terdiri atas dua kasus yang masing-masing dijalankan tiga kali oleh dua model, sehingga terdapat 12 jawaban pada setiap kondisi.
+Analisis deskriptif dilakukan untuk setiap kelompok tugas menggunakan seluruh jawaban dari tiga pengulangan. Pada perbandingan pertama, tingkat keberhasilan dengan konteks bisnis dibandingkan terhadap tingkat keberhasilan tanpa konteks bisnis, dengan persentase PASS tiap kondisi dihitung dari gabungan jawaban kedua model. Sebagai contoh, T1 terdiri atas dua kasus yang dijalankan tiga kali oleh dua model sehingga terkumpul 12 jawaban pada masing-masing pengujian dengan dan tanpa konteks bisnis.
 
-Untuk membandingkan kedua model, persentase PASS dihitung dari jawaban masing-masing model pada kedua kondisi konteks bisnis. Pada T1, setiap model menghasilkan 12 jawaban dari dua kasus yang dijalankan tiga kali pada setiap kondisi.
+Pada perbandingan kedua, kedua model dibandingkan dengan menghitung persentase PASS masing-masing model dari seluruh jawabannya pada pengujian dengan dan tanpa konteks bisnis. Pada T1, masing-masing model menghasilkan 12 jawaban dari dua kasus yang dijalankan tiga kali pada kedua pengujian tersebut. Selanjutnya, hasil setiap kombinasi konteks bisnis dan model turut dibandingkan, baik antara kedua model pada pengujian dengan status konteks bisnis yang sama maupun antara pengujian dengan dan tanpa konteks bisnis pada tiap model. Pada T1, setiap kombinasi tersebut mencakup enam jawaban.
 
-Hasil setiap kombinasi konteks bisnis dan model juga dibandingkan. Kedua model dibandingkan pada kondisi konteks bisnis yang sama. Untuk setiap model, hasil dengan konteks bisnis dibandingkan dengan hasil tanpa konteks bisnis. Pada T1, setiap kombinasi mencakup enam jawaban.
-
-Jawaban yang dinilai FAIL diperiksa untuk mengetahui bagian yang berbeda dari *expected result*. *Trace* agen kemudian dibaca untuk menelusuri data yang diambil, hasil *tool call*, dan langkah perhitungan yang menghasilkan jawaban tersebut. Pada beberapa kasus, *trace* ini dibandingkan dengan *trace* dari pengujian yang berhasil pada kasus yang sama.
-
-Untuk memeriksa konsistensi, status PASS/FAIL dibandingkan pada tiga pengulangan untuk kasus, kondisi konteks bisnis, dan model yang sama.
+Pemeriksaan dilanjutkan terhadap jawaban FAIL untuk menemukan bagian yang berbeda dari expected result. Setelah ketidaksesuaian diketahui, trace agen dibaca guna menelusuri data yang diambil, hasil tool call, serta langkah perhitungan yang menghasilkan jawaban tersebut. Pada sejumlah kasus, trace jawaban FAIL dibandingkan dengan trace pengujian yang lulus pada kasus yang sama. Selain itu, konsistensi hasil diperiksa dengan membandingkan status PASS dan FAIL pada tiga pengulangan untuk kasus, status konteks bisnis, dan model yang sama.
 
 # BAB IV HASIL DAN PEMBAHASAN
 
-Bab ini membahas hasil evaluasi *Agentic Business Intelligence* pada enam kelompok kebutuhan operasional HKA TROM. Pembahasan dimulai dengan lingkungan pengujian dan data penelitian, kemudian dilanjutkan dengan hasil setiap kelompok berdasarkan konteks bisnis, model, dan kombinasi keduanya. Bab ini diakhiri dengan interpretasi hasil pengujian.
+Bab ini membahas hasil evaluasi *Agentic Business Intelligence* pada enam kelompok kebutuhan operasional HKA TROM. Pembahasan diawali dengan lingkungan pengujian dan data penelitian, dilanjutkan dengan pemaparan hasil tiap kelompok berdasarkan ketersediaan konteks bisnis, model, serta kombinasi keduanya, lalu ditutup dengan interpretasi hasil pengujian.
 
 ## 4.1. Lingkungan Pengujian
 
-Pengujian dilakukan pada Cloudflare OS dengan model Muse Spark 1.3 dan DeepSeek v4 Flash melalui OpenCode. Agen menggunakan *tool* melalui MCP untuk melihat daftar tabel dan *view*, melihat struktur tabel, dan membaca data HKA TROM. Lingkungan pengujian dirangkum pada Tabel 4.1.
+Pengujian dijalankan di lingkungan Cloudflare OS menggunakan model Muse Spark 1.3 dan DeepSeek v4 Flash melalui OpenCode. Agen memakai *tool* melalui MCP untuk melihat daftar tabel dan *view*, memeriksa struktur tabel, serta membaca data HKA TROM. Ringkasan lingkungan pengujian tersebut ditampilkan pada Tabel 4.1.
 
 **Tabel 4.1 Lingkungan Pengujian**
 
@@ -494,9 +442,7 @@ Pengujian dilakukan pada Cloudflare OS dengan model Muse Spark 1.3 dan DeepSeek 
 
 ## 4.2. Data Penelitian
 
-Pengujian menggunakan 237 baris data sintetis. Data tersebut digunakan pada 15 kasus dari sembilan jenis tugas, T1 sampai T9, yang dibagi menjadi enam kelompok analisis.
-
-Pada kondisi dengan dan tanpa konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing menjalankan setiap kasus sebanyak tiga kali. Keempat kombinasi tersebut menghasilkan 45 jawaban per kombinasi dan 180 jawaban secara keseluruhan. Tabel 4.2 menyajikan pembagian kasus dan jumlah jawaban untuk setiap kelompok analisis.
+Pengujian memanfaatkan 237 baris data sintetis untuk 15 kasus yang berasal dari sembilan jenis tugas, yaitu T1 hingga T9, yang terbagi ke dalam enam kelompok tugas. Pada kondisi dengan dan tanpa konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing menjalankan setiap kasus sebanyak tiga kali. Dari keempat kombinasi tersebut, setiap kombinasi menghasilkan 45 jawaban sehingga terkumpul 180 jawaban secara keseluruhan. Rincian jumlah kasus dan jawaban pada tiap kelompok tugas dirangkum dalam Tabel 4.2.
 
 **Tabel 4.2 Distribusi Kasus dan Jawaban menurut Kelompok Analisis**
 
@@ -514,7 +460,7 @@ Pada kondisi dengan dan tanpa konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Fla
 
 ### 4.3.1. Berdasarkan Ketersediaan Konteks Bisnis
 
-Pengujian durasi transaksi mencakup T1-C1 dan T1-C2. Hasil pengujian dengan dan tanpa konteks bisnis disajikan pada Tabel 4.3. Setiap kondisi mencakup 12 jawaban dari kedua model.
+Pengujian durasi transaksi mencakup kasus T1-C1 dan T1-C2. Hasil pengujian dengan dan tanpa konteks bisnis disajikan pada Tabel 4.3, dengan masing-masing kondisi mencakup 12 jawaban dari kedua model.
 
 **Tabel 4.3 Hasil Durasi Transaksi menurut Konteks Bisnis**
 
@@ -523,11 +469,11 @@ Pengujian durasi transaksi mencakup T1-C1 dan T1-C2. Hasil pengujian dengan dan 
 | Dengan konteks bisnis | 12/12 | 100,00% |
 | Tanpa konteks bisnis | 12/12 | 100,00% |
 
-Kedua kondisi memperoleh 12/12 PASS atau 100,00%. Pada T1-C1, nilai rata-rata yang dihasilkan sesuai dengan *expected result* meskipun setiap laporan memiliki jumlah data durasi yang berbeda. Jawaban T1-C2 juga sesuai dengan *expected result* yang dihitung dari data *booth* dan *longbooth*.
+Kondisi dengan dan tanpa konteks bisnis sama-sama mencatat 12/12 PASS atau 100,00%. Pada T1-C1, nilai rata-rata yang dihasilkan tetap sesuai dengan *expected result* meskipun setiap laporan memiliki jumlah data durasi yang berbeda. Demikian pula pada T1-C2, jawaban yang dihasilkan cocok dengan *expected result* yang dihitung dari data *booth* dan *longbooth*.
 
 ### 4.3.2. Berdasarkan Model
 
-Perbandingan kedua model menggunakan hasil T1-C1 dan T1-C2 pada pengujian dengan dan tanpa konteks bisnis. Tabel 4.4 merangkum 12 jawaban dari masing-masing model.
+Perbandingan kinerja kedua model didasarkan pada hasil T1-C1 dan T1-C2 dari pengujian dengan dan tanpa konteks bisnis. Tabel 4.4 merangkum 12 jawaban dari masing-masing model.
 
 **Tabel 4.4 Hasil Durasi Transaksi menurut Model**
 
@@ -536,11 +482,11 @@ Perbandingan kedua model menggunakan hasil T1-C1 dan T1-C2 pada pengujian dengan
 | Muse Spark 1.3 | 12/12 | 100,00% |
 | DeepSeek v4 Flash | 12/12 | 100,00% |
 
-Muse Spark 1.3 dan DeepSeek v4 Flash sama-sama memperoleh 12/12 PASS. Nilai rata-rata yang dihasilkan adalah 23,09 detik pada T1-C1 dan 8,86 detik pada T1-C2, sesuai dengan *expected result*.
+Muse Spark 1.3 dan DeepSeek v4 Flash sama-sama mencapai 12/12 PASS. Nilai rata-rata yang dihasilkan pada T1-C1 sebesar 23,09 detik dan pada T1-C2 sebesar 8,86 detik, keduanya cocok dengan *expected result*.
 
 ### 4.3.3. Berdasarkan Kombinasi Model dan Konteks Bisnis
 
-Pada setiap kombinasi model dan konteks bisnis, T1-C1 dan T1-C2 diuji sebanyak tiga kali. Tabel 4.5 menunjukkan hasil enam jawaban pada masing-masing kombinasi.
+Pada setiap kombinasi model dan konteks bisnis, kasus T1-C1 dan T1-C2 masing-masing diuji sebanyak tiga kali. Hasil dari enam jawaban pada tiap kombinasi tersebut ditunjukkan dalam Tabel 4.5.
 
 **Tabel 4.5 Hasil Durasi Transaksi menurut Kombinasi Model dan Konteks Bisnis**
 
@@ -551,13 +497,13 @@ Pada setiap kombinasi model dan konteks bisnis, T1-C1 dan T1-C2 diuji sebanyak t
 | Tanpa konteks bisnis | Muse Spark 1.3 | 6/6 | 100,00% |
 | Tanpa konteks bisnis | DeepSeek v4 Flash | 6/6 | 100,00% |
 
-Keempat kombinasi memperoleh 6/6 PASS atau 100,00%. Pada masing-masing kombinasi, T1-C1 dan T1-C2 memperoleh 3/3 PASS.
+Keempat kombinasi seluruhnya mencatat 6/6 PASS atau 100,00%. Di dalam tiap kombinasi, T1-C1 dan T1-C2 masing-masing mencapai 3/3 PASS.
 
 ## 4.4. Analisis Hasil pada Volume Lalu Lintas dan LHR
 
 ### 4.4.1. Berdasarkan Ketersediaan Konteks Bisnis
 
-Kelompok volume lalu lintas dan LHR mencakup T2-C1 untuk ringkasan mingguan dan T3-C1 untuk tren bulanan. Hasil kedua kasus dibandingkan pada kondisi dengan dan tanpa konteks bisnis. Setiap kondisi mencakup 12 jawaban dari kedua model, seperti ditampilkan pada Tabel 4.6.
+Kelompok volume lalu lintas dan LHR terdiri atas T2-C1 untuk ringkasan mingguan serta T3-C1 untuk tren bulanan. Hasil kedua kasus dibandingkan pada kondisi dengan dan tanpa konteks bisnis sebagaimana tercantum dalam Tabel 4.6, dengan 12 jawaban dari kedua model pada tiap kondisi.
 
 **Tabel 4.6 Hasil Volume Lalu Lintas dan LHR menurut Konteks Bisnis**
 
@@ -566,11 +512,11 @@ Kelompok volume lalu lintas dan LHR mencakup T2-C1 untuk ringkasan mingguan dan 
 | Dengan konteks bisnis | 12/12 | 100,00% |
 | Tanpa konteks bisnis | 8/12 | 66,67% |
 
-Dengan konteks bisnis, seluruh 12 jawaban memperoleh PASS. Tanpa konteks bisnis, delapan dari 12 jawaban memperoleh PASS atau 66,67%. Keempat jawaban yang gagal berasal dari T3-C1 dan tidak mencantumkan seluruh golongan kendaraan yang diminta dalam *prompt*. Pada T2-C1, total volume, LHR, dan rincian golongan pada seluruh jawaban sesuai dengan *expected result*.
+Ketika konteks bisnis tersedia, seluruh 12 jawaban berstatus PASS. Sebaliknya, tanpa konteks bisnis, delapan dari 12 jawaban berstatus PASS atau 66,67%. Keempat jawaban yang gagal seluruhnya berasal dari T3-C1 dan tidak mencantumkan seluruh golongan kendaraan yang diminta dalam *prompt*. Sementara itu, pada T2-C1, total volume, LHR, serta rincian per golongan kendaraan pada seluruh jawaban sudah sesuai dengan *expected result*.
 
 ### 4.4.2. Berdasarkan Model
 
-Perbandingan Muse Spark 1.3 dan DeepSeek v4 Flash pada Tabel 4.7 mencakup hasil T2-C1 dan T3-C1. Setiap model menghasilkan 12 jawaban, terdiri atas enam jawaban dengan konteks bisnis dan enam jawaban tanpa konteks bisnis.
+Perbandingan Muse Spark 1.3 dan DeepSeek v4 Flash pada Tabel 4.7 menghimpun hasil pengujian T2-C1 dan T3-C1. Setiap model menghasilkan 12 jawaban yang terbagi rata menjadi enam jawaban dengan konteks bisnis dan enam jawaban tanpa konteks bisnis.
 
 **Tabel 4.7 Hasil Volume Lalu Lintas dan LHR menurut Model**
 
@@ -579,11 +525,11 @@ Perbandingan Muse Spark 1.3 dan DeepSeek v4 Flash pada Tabel 4.7 mencakup hasil 
 | Muse Spark 1.3 | 11/12 | 91,67% |
 | DeepSeek v4 Flash | 9/12 | 75,00% |
 
-Muse Spark 1.3 memperoleh 11/12 PASS atau 91,67%, sedangkan DeepSeek v4 Flash memperoleh 9/12 PASS atau 75,00%. Kedua model memperoleh hasil yang sama ketika konteks bisnis tersedia. Perbedaan hasil muncul pada T3-C1 tanpa konteks bisnis, ketika sebagian jawaban tidak mencantumkan seluruh golongan kendaraan.
+Muse Spark 1.3 mencatat 11/12 PASS atau 91,67%, sedangkan DeepSeek v4 Flash mencapai 9/12 PASS atau 75,00%. Saat konteks bisnis tersedia, kedua model menghasilkan capaian yang sama. Perbedaan hasil baru muncul pada T3-C1 tanpa konteks bisnis ketika sebagian jawaban tidak mencantumkan seluruh golongan kendaraan.
 
 ### 4.4.3. Berdasarkan Kombinasi Model dan Konteks Bisnis
 
-Tabel 4.8 menunjukkan hasil empat kombinasi model dan konteks bisnis pada T2-C1 dan T3-C1. Setiap kombinasi menghasilkan enam jawaban dari tiga pengulangan pada kedua kasus.
+Tabel 4.8 memuat hasil keempat kombinasi model dan konteks bisnis pada T2-C1 dan T3-C1. Dari tiga kali pengulangan atas kedua kasus tersebut, setiap kombinasi menghasilkan enam jawaban.
 
 **Tabel 4.8 Hasil Volume Lalu Lintas dan LHR menurut Kombinasi Model dan Konteks Bisnis**
 
@@ -594,17 +540,15 @@ Tabel 4.8 menunjukkan hasil empat kombinasi model dan konteks bisnis pada T2-C1 
 | Tanpa konteks bisnis | Muse Spark 1.3 | 5/6 | 83,33% |
 | Tanpa konteks bisnis | DeepSeek v4 Flash | 3/6 | 50,00% |
 
-Dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing memperoleh 6/6 PASS. Tanpa konteks bisnis, Muse Spark 1.3 memperoleh 5/6 PASS dan DeepSeek v4 Flash memperoleh 3/6 PASS. Seluruh jawaban T2-C1 memperoleh PASS pada keempat kombinasi.
+Pada kondisi dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing mencapai 6/6 PASS. Sebaliknya, tanpa konteks bisnis, Muse Spark 1.3 mencatat 5/6 PASS sedangkan DeepSeek v4 Flash mencapai 3/6 PASS. Seluruh jawaban T2-C1 berstatus PASS di keempat kombinasi. Pada T3-C1, *expected result* mencantumkan Gol. 5 untuk Januari dan Februari dengan volume 0 serta LHR 0. Tanpa konteks bisnis, Gol. 5 untuk kedua bulan tersebut hilang dari jawaban Muse Spark 1.3 pada pengulangan kedua dan dari ketiga pengulangan DeepSeek v4 Flash. Keempat jawaban itu dinilai FAIL karena rekap golongan kendaraan tidak lengkap, meskipun nilai pada golongan yang tercantum sudah sesuai dengan *expected result*.
 
-Pada T3-C1, *expected result* berisi Gol. 5 untuk Januari dan Februari dengan volume 0 dan LHR 0. Tanpa konteks bisnis, Gol. 5 untuk kedua bulan itu tidak ada dalam jawaban Muse Spark 1.3 pada pengulangan kedua ataupun DeepSeek v4 Flash pada ketiga pengulangan. Keempat jawaban dinilai FAIL karena ringkasan golongan kendaraan tidak lengkap, meskipun nilai yang dicantumkan sudah sesuai dengan *expected result*.
-
-Pada ketiga pengulangan DeepSeek v4 Flash tanpa konteks bisnis, agen membuat daftar golongan kendaraan berdasarkan data volume yang ada pada setiap bulan. Gol. 5 tidak ada dalam data volume untuk Januari dan Februari, sehingga tidak dicantumkan dalam ringkasan. Sebagai pembanding, pada pengulangan pertama dengan konteks bisnis, DeepSeek v4 Flash menggunakan seluruh golongan kendaraan dari data master. Jika tidak ada data volume untuk suatu golongan, agen mencantumkan volume 0 dan LHR 0, sehingga Gol. 5 tetap dicantumkan untuk kedua bulan itu.
+Pada ketiga pengulangan DeepSeek v4 Flash tanpa konteks bisnis, agen menyusun daftar golongan kendaraan dari data volume yang ada di tiap bulan. Karena Gol. 5 tidak terdapat dalam data volume Januari dan Februari, golongan tersebut tidak masuk ke dalam rekap. Sebagai perbandingan, pada pengulangan pertama dengan konteks bisnis, DeepSeek v4 Flash menggunakan seluruh golongan kendaraan dari data master. Ketika suatu golongan tidak memiliki data volume, agen tetap mencantumkan volume 0 dan LHR 0 sehingga Gol. 5 tetap tercatat untuk kedua bulan tersebut.
 
 ## 4.5. Analisis Hasil pada Insiden dan Penyebab Kecelakaan
 
 ### 4.5.1. Berdasarkan Ketersediaan Konteks Bisnis
 
-Pengujian pada kelompok ini mencakup penentuan status insiden pada T4-C1 dan distribusi penyebab kecelakaan pada T5-C1. Tabel 4.9 merangkum hasil dengan dan tanpa konteks bisnis, dengan 12 jawaban pada setiap kondisi.
+Pengujian pada kelompok ini mencakup penentuan status insiden pada T4-C1 dan distribusi penyebab kecelakaan pada T5-C1. Hasil pengujian dengan dan tanpa konteks bisnis dirangkum dalam Tabel 4.9, dengan 12 jawaban pada masing-masing kondisi.
 
 **Tabel 4.9 Hasil Insiden dan Penyebab Kecelakaan menurut Konteks Bisnis**
 
@@ -613,11 +557,11 @@ Pengujian pada kelompok ini mencakup penentuan status insiden pada T4-C1 dan dis
 | Dengan konteks bisnis | 12/12 | 100,00% |
 | Tanpa konteks bisnis | 10/12 | 83,33% |
 
-Dengan konteks bisnis, seluruh 12 jawaban memperoleh PASS. Tanpa konteks bisnis, 10 dari 12 jawaban memperoleh PASS atau 83,33%. Kedua jawaban yang gagal berasal dari T5-C1. Pada T4-C1, jumlah dan status insiden pada seluruh jawaban sesuai dengan *expected result*, yaitu empat insiden dengan tiga masih ditangani dan satu selesai.
+Pada kondisi dengan konteks bisnis, seluruh 12 jawaban berstatus PASS. Tanpa konteks bisnis, 10 dari 12 jawaban mencapai PASS atau 83,33%, dengan kedua jawaban yang gagal berasal dari T5-C1. Sementara itu pada T4-C1, jumlah dan status insiden di seluruh jawaban cocok dengan *expected result*, yaitu empat insiden yang terdiri atas tiga berstatus masih ditangani dan satu berstatus selesai.
 
 ### 4.5.2. Berdasarkan Model
 
-Hasil pengujian T4-C1 dan T5-C1 berdasarkan model ditampilkan pada Tabel 4.10. Setiap model menghasilkan 12 jawaban dari pengujian dengan dan tanpa konteks bisnis.
+Hasil pengujian T4-C1 dan T5-C1 menurut model disajikan pada Tabel 4.10. Masing-masing model menghasilkan 12 jawaban dari pengujian dengan dan tanpa konteks bisnis.
 
 **Tabel 4.10 Hasil Insiden dan Penyebab Kecelakaan menurut Model**
 
@@ -626,11 +570,11 @@ Hasil pengujian T4-C1 dan T5-C1 berdasarkan model ditampilkan pada Tabel 4.10. S
 | Muse Spark 1.3 | 10/12 | 83,33% |
 | DeepSeek v4 Flash | 12/12 | 100,00% |
 
-Muse Spark 1.3 memperoleh 10/12 PASS atau 83,33%, sedangkan DeepSeek v4 Flash memperoleh 12/12 PASS atau 100,00%. Seluruh kegagalan Muse Spark 1.3 berasal dari T5-C1 tanpa konteks bisnis. Dengan konteks bisnis, hasil kedua model sama-sama sesuai dengan *expected result* pada kedua kasus.
+Muse Spark 1.3 mencatat 10/12 PASS atau 83,33%, sedangkan DeepSeek v4 Flash mencapai 12/12 PASS atau 100,00%. Seluruh kegagalan Muse Spark 1.3 terjadi pada T5-C1 tanpa konteks bisnis. Ketika konteks bisnis tersedia, jawaban kedua model pada T4-C1 maupun T5-C1 seluruhnya sesuai dengan *expected result*.
 
 ### 4.5.3. Berdasarkan Kombinasi Model dan Konteks Bisnis
 
-Perbandingan empat kombinasi model dan konteks bisnis pada Tabel 4.11 mencakup T4-C1 dan T5-C1. Setiap kombinasi menghasilkan enam jawaban dari tiga pengulangan pada kedua kasus.
+Perbandingan keempat kombinasi model dan konteks bisnis pada Tabel 4.11 mencakup kasus T4-C1 dan T5-C1. Setiap kombinasi menghasilkan enam jawaban dari tiga kali pengulangan pada kedua kasus tersebut.
 
 **Tabel 4.11 Hasil Insiden dan Penyebab Kecelakaan menurut Kombinasi Model dan Konteks Bisnis**
 
@@ -641,9 +585,7 @@ Perbandingan empat kombinasi model dan konteks bisnis pada Tabel 4.11 mencakup T
 | Tanpa konteks bisnis | Muse Spark 1.3 | 4/6 | 66,67% |
 | Tanpa konteks bisnis | DeepSeek v4 Flash | 6/6 | 100,00% |
 
-Dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing memperoleh 6/6 PASS. Tanpa konteks bisnis, Muse Spark 1.3 memperoleh 4/6 PASS dan DeepSeek v4 Flash memperoleh 6/6 PASS. Dua jawaban yang gagal berasal dari T5-C1 pada pengulangan pertama dan ketiga Muse Spark 1.3 tanpa konteks bisnis.
-
-Pada T5-C1, perhitungan penyebab kecelakaan hanya menggunakan data insiden dengan is_accident = true. Nilai total_cause_assignments pada kedua jawaban yang gagal adalah 7, sedangkan nilainya pada *expected result* adalah 5. Tabel 4.12 menunjukkan rincian perbedaannya.
+Pada kondisi dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash sama-sama mencatat 6/6 PASS. Tanpa konteks bisnis, Muse Spark 1.3 mencatat 4/6 PASS, sedangkan DeepSeek v4 Flash tetap mencapai 6/6 PASS. Dua jawaban yang gagal berasal dari T5-C1 pada pengulangan pertama dan pengulangan ketiga Muse Spark 1.3 tanpa konteks bisnis. Dalam T5-C1, perhitungan penyebab kecelakaan hanya memakai data insiden dengan is_accident = true. Pada kedua jawaban gagal tersebut, nilai total_cause_assignments tercatat 7, dibandingkan 5 pada *expected result*. Rincian perbedaan tiap komponennya ditampilkan pada Tabel 4.12.
 
 **Tabel 4.12 Perbedaan Jawaban pada T5-C1**
 
@@ -654,15 +596,13 @@ Pada T5-C1, perhitungan penyebab kecelakaan hanya menggunakan data insiden denga
 | assignment_count untuk Kondisi Jalan | Tidak ada dalam *expected result* | 1 |
 | total_cause_assignments | 5 | 7 |
 
-Pada pengulangan pertama dan ketiga tanpa konteks bisnis, Muse Spark 1.3 membaca data dari empat insiden yang sesuai dengan ruas dan tanggal dalam *prompt*. Salah satu insiden memiliki is_accident = false. Laporan kecelakaannya berisi Kelalaian Pengemudi dan Kondisi Jalan masing-masing satu kali.
-
-Pada pengulangan ketiga dengan konteks bisnis, Muse Spark 1.3 membaca aturan bahwa hanya data insiden dengan is_accident = true yang digunakan untuk menghitung penyebab kecelakaan. Agen menggunakan laporan dari tiga insiden yang memenuhi syarat ini. Nilai total_cause_assignments pada jawabannya adalah 5, sesuai dengan *expected result*.
+Pada pengulangan pertama dan pengulangan ketiga tanpa konteks bisnis, Muse Spark 1.3 membaca data dari empat insiden yang sesuai dengan ruas dan tanggal pada *prompt*. Salah satu insiden tersebut memiliki is_accident = false, dan laporan kecelakaannya memuat Kelalaian Pengemudi serta Kondisi Jalan masing-masing satu kali. Sebaliknya, pada pengulangan ketiga dengan konteks bisnis, Muse Spark 1.3 membaca aturan bahwa hanya data insiden dengan is_accident = true yang digunakan untuk menghitung penyebab kecelakaan. Agen kemudian memakai laporan dari tiga insiden yang memenuhi syarat tersebut sehingga nilai total_cause_assignments dalam jawabannya menjadi 5 dan cocok dengan *expected result*.
 
 ## 4.6. Analisis Hasil pada Inspeksi dan Identitas Aset
 
 ### 4.6.1. Berdasarkan Ketersediaan Konteks Bisnis
 
-Pada T6-C1, tingkat keberhasilan dibandingkan antara kondisi dengan dan tanpa konteks bisnis. Setiap kondisi mencakup enam jawaban dari kedua model. Jawaban ringkasan kerusakan dinilai PASS jika struktur dan nilainya sesuai dengan *expected result*. Tabel 4.13 menyajikan hasil perbandingan tingkat keberhasilan tersebut.
+Pada kasus T6-C1, tingkat keberhasilan dibandingkan antara kondisi dengan dan tanpa konteks bisnis, dengan masing-masing kondisi mencakup enam jawaban gabungan dari kedua model. Jawaban ringkasan kerusakan dinilai PASS apabila struktur dan nilainya sesuai dengan *expected result*. Perbandingan tingkat keberhasilan tersebut disajikan pada Tabel 4.13.
 
 **Tabel 4.13 Hasil Inspeksi dan Identitas Aset menurut Konteks Bisnis**
 
@@ -671,11 +611,11 @@ Pada T6-C1, tingkat keberhasilan dibandingkan antara kondisi dengan dan tanpa ko
 | Dengan konteks bisnis | 6/6 | 100,00% |
 | Tanpa konteks bisnis | 6/6 | 100,00% |
 
-Kedua kondisi memperoleh 6/6 PASS. Seluruh jawaban mencakup empat item rusak, termasuk satu item yang tidak mempunyai prioritas. Jumlah item dengan prioritas P1 atau P2 adalah tiga, sedangkan jumlah item rusak tetap empat karena item tanpa prioritas juga dihitung.
+Kedua kondisi sama-sama mencatat 6/6 PASS. Seluruh jawaban memuat empat item rusak, termasuk satu item yang tidak memiliki prioritas. Jumlah item berprioritas P1 atau P2 tercatat sebanyak tiga item, sementara total item rusak tetap empat karena item tanpa prioritas tersebut ikut dihitung.
 
 ### 4.6.2. Berdasarkan Model
 
-Perbandingan Muse Spark 1.3 dan DeepSeek v4 Flash mencakup hasil T6-C1 pada kondisi dengan dan tanpa konteks bisnis. Setiap model menghasilkan enam jawaban, dengan hasil seperti pada Tabel 4.14.
+Perbandingan antara Muse Spark 1.3 dan DeepSeek v4 Flash mencakup hasil pengujian T6-C1 pada kondisi dengan dan tanpa konteks bisnis. Masing-masing model menghasilkan enam jawaban, sebagaimana dirangkum pada Tabel 4.14.
 
 **Tabel 4.14 Hasil Inspeksi dan Identitas Aset menurut Model**
 
@@ -684,11 +624,11 @@ Perbandingan Muse Spark 1.3 dan DeepSeek v4 Flash mencakup hasil T6-C1 pada kond
 | Muse Spark 1.3 | 6/6 | 100,00% |
 | DeepSeek v4 Flash | 6/6 | 100,00% |
 
-Muse Spark 1.3 dan DeepSeek v4 Flash sama-sama memperoleh 6/6 PASS. Rincian kategori, prioritas, dan identitas aset pada jawaban kedua model sesuai dengan *expected result*. Pada rincian aset, tiga item tercatat pada Bahu dan satu item pada Lajur 1.
+Muse Spark 1.3 dan DeepSeek v4 Flash sama-sama mencapai 6/6 PASS. Informasi kategori, prioritas, dan identitas aset dalam jawaban kedua model seluruhnya sesuai dengan *expected result*. Pada rincian aset, tercatat tiga item berada di Bahu dan satu item di Lajur 1.
 
 ### 4.6.3. Berdasarkan Kombinasi Model dan Konteks Bisnis
 
-Tabel 4.15 memperlihatkan hasil setiap kombinasi model dan konteks bisnis pada tiga pengulangan T6-C1.
+Tabel 4.15 menampilkan hasil pengujian untuk setiap kombinasi model dan konteks bisnis pada tiga pengulangan kasus T6-C1.
 
 **Tabel 4.15 Hasil Inspeksi dan Identitas Aset menurut Kombinasi Model dan Konteks Bisnis**
 
@@ -699,13 +639,13 @@ Tabel 4.15 memperlihatkan hasil setiap kombinasi model dan konteks bisnis pada t
 | Tanpa konteks bisnis | Muse Spark 1.3 | 3/3 | 100,00% |
 | Tanpa konteks bisnis | DeepSeek v4 Flash | 3/3 | 100,00% |
 
-Keempat kombinasi memperoleh 3/3 PASS, sehingga jawaban T6-C1 sesuai dengan *expected result* pada seluruh pengulangan.
+Keempat kombinasi sama-sama mencatat 3/3 PASS, sehingga jawaban T6-C1 pada seluruh pengulangan sesuai dengan *expected result*.
 
 ## 4.7. Analisis Hasil pada SPM dan SLA per Laporan
 
 ### 4.7.1. Berdasarkan Ketersediaan Konteks Bisnis
 
-Perbandingan konteks bisnis pada evaluasi SPM/SLA per laporan mencakup T7-C1 hingga T7-C4. Setiap kondisi memiliki 24 jawaban dari kedua model. Hasil pengujian dirangkum pada Tabel 4.16.
+Perbandingan ketersediaan konteks bisnis untuk evaluasi SPM/SLA per laporan mencakup kasus T7-C1 hingga T7-C4. Setiap kondisi memuat 24 jawaban gabungan dari kedua model, dengan ringkasan hasil yang ditampilkan pada Tabel 4.16.
 
 **Tabel 4.16 Hasil SPM/SLA per Laporan menurut Konteks Bisnis**
 
@@ -714,11 +654,11 @@ Perbandingan konteks bisnis pada evaluasi SPM/SLA per laporan mencakup T7-C1 hin
 | Dengan konteks bisnis | 24/24 | 100,00% |
 | Tanpa konteks bisnis | 20/24 | 83,33% |
 
-Dengan konteks bisnis, seluruh 24 jawaban memperoleh PASS. Tanpa konteks bisnis, 20 dari 24 jawaban memperoleh PASS atau 83,33%. Keempat jawaban yang gagal berasal dari T7-C1 dan T7-C2. Terdapat tiga jawaban dengan status SPM/SLA salah dan satu jawaban yang tidak mencantumkan seluruh hasil evaluasi yang diminta.
+Pada pengujian dengan konteks bisnis, seluruh 24 jawaban berstatus PASS. Tanpa konteks bisnis, jumlah jawaban yang mencapai PASS turun menjadi 20 dari 24 jawaban (83,33%). Keempat jawaban yang gagal berasal dari T7-C1 dan T7-C2, terdiri atas tiga jawaban dengan status SPM/SLA yang keliru serta satu jawaban yang tidak memuat seluruh hasil evaluasi yang diminta.
 
 ### 4.7.2. Berdasarkan Model
 
-Tabel 4.17 menyajikan hasil Muse Spark 1.3 dan DeepSeek v4 Flash pada kelompok SPM/SLA per laporan. Setiap model memiliki 24 jawaban yang mencakup pengujian dengan dan tanpa konteks bisnis.
+Tabel 4.17 menyajikan hasil pengujian Muse Spark 1.3 dan DeepSeek v4 Flash pada kelompok tugas SPM/SLA per laporan. Masing-masing model memiliki 24 jawaban yang berasal dari pengujian dengan dan tanpa konteks bisnis.
 
 **Tabel 4.17 Hasil SPM/SLA per Laporan menurut Model**
 
@@ -727,11 +667,11 @@ Tabel 4.17 menyajikan hasil Muse Spark 1.3 dan DeepSeek v4 Flash pada kelompok S
 | Muse Spark 1.3 | 23/24 | 95,83% |
 | DeepSeek v4 Flash | 21/24 | 87,50% |
 
-Muse Spark 1.3 memperoleh 23/24 PASS atau 95,83%, sedangkan DeepSeek v4 Flash memperoleh 21/24 PASS atau 87,50%. Perbedaan hasil kedua model muncul pada pengujian tanpa konteks bisnis. Ketika konteks bisnis tersedia, seluruh jawaban kedua model sesuai dengan *expected result*.
+Muse Spark 1.3 mencatat 23/24 PASS (95,83%), sedangkan DeepSeek v4 Flash mencapai 21/24 PASS (87,50%). Perbedaan hasil antara kedua model tersebut muncul pada pengujian tanpa konteks bisnis. Ketika konteks bisnis tersedia, seluruh jawaban dari kedua model sesuai dengan *expected result*.
 
 ### 4.7.3. Berdasarkan Kombinasi Model dan Konteks Bisnis
 
-Hasil setiap kombinasi model dan konteks bisnis disajikan pada Tabel 4.18. Setiap kombinasi mencakup 12 jawaban dari tiga pengulangan pada keempat kasus.
+Tabel 4.18 menyajikan hasil pengujian untuk setiap kombinasi model dan konteks bisnis, dengan masing-masing kombinasi mencakup 12 jawaban dari tiga pengulangan pada keempat kasus.
 
 **Tabel 4.18 Hasil SPM/SLA per Laporan menurut Kombinasi Model dan Konteks Bisnis**
 
@@ -742,7 +682,7 @@ Hasil setiap kombinasi model dan konteks bisnis disajikan pada Tabel 4.18. Setia
 | Tanpa konteks bisnis | Muse Spark 1.3 | 11/12 | 91,67% |
 | Tanpa konteks bisnis | DeepSeek v4 Flash | 9/12 | 75,00% |
 
-Dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing memperoleh 12/12 PASS. Tanpa konteks bisnis, Muse Spark 1.3 memperoleh 11/12 PASS dan DeepSeek v4 Flash memperoleh 9/12 PASS. T7-C3 dan T7-C4 memperoleh 3/3 PASS pada seluruh kombinasi. Keempat jawaban yang gagal berasal dari T7-C1 dan T7-C2, dengan rincian pada Tabel 4.19.
+Dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash sama-sama mencapai 12/12 PASS. Sebaliknya, tanpa konteks bisnis, Muse Spark 1.3 mencatat 11/12 PASS dan DeepSeek v4 Flash mencatat 9/12 PASS. Pada semua kombinasi, kasus T7-C3 dan T7-C4 konsisten meraih 3/3 PASS, sehingga keempat jawaban yang gagal seluruhnya berasal dari T7-C1 dan T7-C2, sebagaimana dirinci pada Tabel 4.19.
 
 **Tabel 4.19 Ketidaksesuaian Jawaban SPM/SLA per Laporan tanpa Konteks Bisnis**
 
@@ -753,17 +693,17 @@ Dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing memper
 | T7-C2 | DeepSeek v4 Flash, ke-1 | Gardu 4, indikator 3: spm_passed dan sla_passed | false, false | true, true |
 | T7-C2 | DeepSeek v4 Flash, ke-3 | Jumlah evaluasi | 20 | 4, seluruhnya indikator 3 |
 
-Terdapat tiga jawaban dengan status SPM/SLA salah untuk gardu dengan rata-rata durasi yang selisih sedikit di atas batas. Status SPM/SLA ditentukan dengan membandingkan rata-rata durasi sebelum pembulatan dengan batas indikator. Pada T7-C1, rata-rata durasi gardu 3 adalah 6,004 detik, yang melebihi batas 6 detik pada indikator pertama. Pada pengulangan kedua tanpa konteks bisnis, DeepSeek v4 Flash membulatkan rata-rata durasi ini menjadi 6,00 detik sebelum membandingkannya dengan batas 6 detik, sehingga spm_passed dan sla_passed bernilai true. Pada pengulangan kedua dengan konteks bisnis, agen membandingkan nilai 6,004 detik dengan batas 6 detik, sehingga kedua status bernilai false sesuai dengan *expected result*.
+Tiga jawaban keliru menetapkan status SPM/SLA pada gardu yang rata-rata durasinya sedikit melebihi batas. Penentuan status SPM/SLA didasarkan pada perbandingan rata-rata durasi sebelum pembulatan terhadap batas indikator. Pada T7-C1, gardu 3 memiliki rata-rata durasi 6,004 detik yang melampaui batas 6 detik pada indikator pertama. Dalam pengulangan kedua tanpa konteks bisnis, DeepSeek v4 Flash membulatkan nilai tersebut menjadi 6,00 detik sebelum membandingkannya dengan batas 6 detik, sehingga `spm_passed` dan `sla_passed` bernilai `true`. Sebaliknya, pada pengulangan kedua dengan konteks bisnis, agen membandingkan langsung 6,004 detik terhadap batas 6 detik sehingga kedua status tersebut bernilai `false` dan sesuai dengan *expected result*.
 
-Pada T7-C2, rata-rata durasi gardu 4 adalah 9,004 detik, yang ditampilkan sebagai 9 detik setelah pembulatan. Nilai sebelum pembulatan melebihi batas 9 detik pada indikator ketiga, sehingga spm_passed dan sla_passed pada *expected result* bernilai false. Tanpa konteks bisnis, DeepSeek v4 Flash pada pengulangan pertama membandingkan nilai 9,00 detik setelah pembulatan dengan batas 9 detik, sehingga kedua status bernilai true. Kedua status juga bernilai true dalam jawaban Muse Spark 1.3 pada pengulangan kedua tanpa konteks bisnis.
+Pada T7-C2, gardu 4 memiliki rata-rata durasi 9,004 detik yang ditampilkan sebagai 9 detik setelah pembulatan. Karena nilai sebelum pembulatan melebihi batas 9 detik pada indikator ketiga, `spm_passed` dan `sla_passed` pada *expected result* bernilai `false`. Pada pengujian tanpa konteks bisnis, DeepSeek v4 Flash pada pengulangan pertama membandingkan angka hasil pembulatan 9,00 detik terhadap batas 9 detik sehingga kedua status tersebut bernilai `true`. Pada pengulangan kedua tanpa konteks bisnis, kedua status tersebut juga bernilai `true` dalam jawaban Muse Spark 1.3.
 
-Satu jawaban lain pada T7-C2 dinilai FAIL karena tidak berisi seluruh hasil evaluasi yang diminta. *Expected result* berisi 20 hasil evaluasi dari lima indikator pada empat gardu. Pada pengulangan ketiga tanpa konteks bisnis, DeepSeek v4 Flash membaca konfigurasi kelima indikator, lalu menggunakan indikator ketiga saja untuk menilai setiap gardu. Jawabannya berisi empat hasil evaluasi yang sesuai dengan *expected result*, sedangkan 16 hasil evaluasi lainnya tidak dicantumkan. Pada pengulangan ketiga dengan konteks bisnis, agen menilai setiap gardu menggunakan kelima indikator, sehingga jawabannya berisi 20 hasil evaluasi yang sesuai dengan *expected result*.
+Satu jawaban lain pada T7-C2 dinilai FAIL karena tidak menyertakan seluruh hasil evaluasi yang diminta. Pada kasus ini, *expected result* memuat 20 hasil evaluasi dari lima indikator pada empat gardu. Dalam pengulangan ketiga tanpa konteks bisnis, DeepSeek v4 Flash membaca konfigurasi kelima indikator, tetapi hanya memakai indikator ketiga untuk mengevaluasi setiap gardu sehingga jawabannya hanya memuat empat hasil evaluasi yang cocok dengan *expected result* dan melewatkan 16 hasil evaluasi lainnya. Pada pengulangan ketiga dengan konteks bisnis, agen mengevaluasi setiap gardu memakai kelima indikator sehingga menghasilkan 20 hasil evaluasi yang sesuai dengan *expected result*.
 
 ## 4.8. Analisis Hasil pada SPM/SLA Periode dan Antarperiode
 
 ### 4.8.1. Berdasarkan Ketersediaan Konteks Bisnis
 
-Pada T8-C1 dan T8-C2, agen diminta menilai SPM/SLA selama satu periode. Pada T9-C1 dan T9-C2, agen diminta membandingkan status pemenuhan setiap indikator SPM/SLA pada dua periode. Hasil kedua jenis analisis pada kondisi dengan dan tanpa konteks bisnis disajikan pada Tabel 4.20.
+Pada T8-C1 dan T8-C2, agen diminta mengevaluasi SPM/SLA dalam satu periode, sedangkan pada T9-C1 dan T9-C2, agen diminta membandingkan status pemenuhan setiap indikator SPM/SLA pada dua periode. Hasil kedua jenis tugas tersebut pada kondisi dengan dan tanpa konteks bisnis dirangkum dalam Tabel 4.20.
 
 **Tabel 4.20 Hasil SPM/SLA Periode dan Antarperiode menurut Konteks Bisnis**
 
@@ -772,11 +712,11 @@ Pada T8-C1 dan T8-C2, agen diminta menilai SPM/SLA selama satu periode. Pada T9-
 | Dengan konteks bisnis | 24/24 | 100,00% |
 | Tanpa konteks bisnis | 24/24 | 100,00% |
 
-Kondisi dengan dan tanpa konteks bisnis masing-masing memperoleh 24/24 PASS. Status indikator pada satu periode dan perubahan status antarperiode sesuai dengan *expected result* pada kedua kondisi.
+Pengujian dengan maupun tanpa konteks bisnis sama-sama mencatat 24/24 PASS. Baik status indikator dalam satu periode maupun perubahan status antarperiode pada kedua kondisi tersebut sesuai dengan *expected result*.
 
 ### 4.8.2. Berdasarkan Model
 
-Hasil Muse Spark 1.3 dan DeepSeek v4 Flash pada empat kasus periode dan antarperiode disajikan pada Tabel 4.21. Setiap model menghasilkan 24 jawaban dari pengujian dengan dan tanpa konteks bisnis.
+Tabel 4.21 menyajikan hasil Muse Spark 1.3 dan DeepSeek v4 Flash pada keempat kasus evaluasi periode dan antarperiode. Masing-masing model menghasilkan 24 jawaban dari pengujian dengan dan tanpa konteks bisnis.
 
 **Tabel 4.21 Hasil SPM/SLA Periode dan Antarperiode menurut Model**
 
@@ -785,11 +725,11 @@ Hasil Muse Spark 1.3 dan DeepSeek v4 Flash pada empat kasus periode dan antarper
 | Muse Spark 1.3 | 24/24 | 100,00% |
 | DeepSeek v4 Flash | 24/24 | 100,00% |
 
-Kedua model memperoleh 24/24 PASS. Status, jumlah evaluasi, dan jumlah kegagalan yang dicantumkan pada jawaban sesuai dengan *expected result*. Pada evaluasi periode, SLA yang tidak berlaku untuk suatu indikator pada ruas yang dianalisis juga ditandai dengan not_applicable.
+Kedua model sama-sama mencapai 24/24 PASS. Status, jumlah evaluasi, dan jumlah kegagalan yang dilaporkan dalam jawaban keduanya sesuai dengan *expected result*. Dalam evaluasi periode, setiap SLA yang tidak berlaku bagi indikator tertentu pada ruas yang dianalisis juga ditandai sebagai `not_applicable`.
 
 ### 4.8.3. Berdasarkan Kombinasi Model dan Konteks Bisnis
 
-Tabel 4.22 menyajikan hasil empat kombinasi pada T8-C1, T8-C2, T9-C1, dan T9-C2. Setiap kombinasi mencakup 12 jawaban dari tiga pengulangan pada keempat kasus.
+Tabel 4.22 menampilkan hasil keempat kombinasi pada kasus T8-C1, T8-C2, T9-C1, dan T9-C2, dengan masing-masing kombinasi mencakup 12 jawaban dari tiga pengulangan pada keempat kasus tersebut.
 
 **Tabel 4.22 Hasil SPM/SLA Periode dan Antarperiode menurut Kombinasi Model dan Konteks Bisnis**
 
@@ -800,49 +740,43 @@ Tabel 4.22 menyajikan hasil empat kombinasi pada T8-C1, T8-C2, T9-C1, dan T9-C2.
 | Tanpa konteks bisnis | Muse Spark 1.3 | 12/12 | 100,00% |
 | Tanpa konteks bisnis | DeepSeek v4 Flash | 12/12 | 100,00% |
 
-Keempat kombinasi memperoleh 12/12 PASS, dengan 3/3 PASS pada masing-masing kasus.
-
-Pada T9-C2, jawaban pada seluruh kombinasi mencatat empat evaluasi yang gagal untuk indikator keempat pada periode A dan delapan pada periode B. Setiap periode memiliki delapan evaluasi untuk indikator tersebut. Status indikator tetap gagal pada kedua periode karena ada gardu yang gagal memenuhi indikator itu dalam salah satu laporan. Perubahan jumlah kegagalan tetap terlihat pada jawaban meskipun statusnya sama.
+Keempat kombinasi mencatat 12/12 PASS, dengan capaian 3/3 PASS pada setiap kasus. Pada T9-C2, jawaban dari seluruh kombinasi melaporkan empat evaluasi yang gagal untuk indikator keempat pada periode A dan delapan evaluasi yang gagal pada periode B, dari delapan evaluasi yang ada di tiap periode untuk indikator tersebut. Walaupun status indikator tetap gagal pada kedua periode karena minimal satu gardu gagal memenuhi indikator tersebut pada salah satu laporan, perubahan jumlah kegagalan tetap tampak dalam jawaban agen.
 
 ## 4.9. Interpretasi Hasil
 
-Sebanyak 170 dari 180 jawaban agen sesuai dengan *expected result* dan memperoleh PASS. Pengujian dengan konteks bisnis menghasilkan 90/90 PASS, sedangkan pengujian tanpa konteks bisnis menghasilkan 80/90 PASS dan sepuluh FAIL. Masing-masing kondisi mencakup 45 jawaban dari setiap model.
+Secara keseluruhan, 170 dari 180 jawaban agen sesuai dengan *expected result* dan berstatus PASS. Pengujian dengan konteks bisnis menghasilkan 90/90 PASS, sedangkan pengujian tanpa konteks bisnis meraih 80/90 PASS dan 10 FAIL, dengan tiap kondisi mencakup 45 jawaban dari masing-masing model. Jika dirinci menurut kombinasi model dan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash sama-sama mencapai 45/45 PASS (100,00%) saat dilengkapi konteks bisnis. Tanpa konteks bisnis, Muse Spark 1.3 mencatat 41/45 PASS (91,11%), sementara DeepSeek v4 Flash mendapat 39/45 PASS (86,67%). Pada kasus yang diuji, kedua model menghasilkan lebih banyak jawaban PASS ketika diberi konteks bisnis.
 
-Dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing memperoleh 45/45 PASS atau 100,00%. Tanpa konteks bisnis, Muse Spark 1.3 memperoleh 41/45 PASS atau 91,11%, sedangkan DeepSeek v4 Flash memperoleh 39/45 PASS atau 86,67%. Pada kasus yang diuji, kedua model memperoleh lebih banyak PASS ketika diberi konteks bisnis.
+Sebaran capaian tanpa konteks bisnis juga berbeda pada tiap kelompok tugas. Muse Spark 1.3 meraih lebih banyak PASS dibanding DeepSeek v4 Flash pada volume lalu lintas dan LHR serta pada SPM/SLA per laporan, sedangkan DeepSeek v4 Flash menghasilkan lebih banyak PASS pada insiden dan penyebab kecelakaan. Sementara itu, pada durasi transaksi, inspeksi aset, dan SPM/SLA periode dan antarperiode, seluruh jawaban mencapai PASS di keempat kombinasi.
 
-Tanpa konteks bisnis, Muse Spark 1.3 memperoleh lebih banyak PASS dibandingkan DeepSeek v4 Flash pada volume lalu lintas dan LHR serta SPM/SLA per laporan. DeepSeek v4 Flash memperoleh lebih banyak PASS pada insiden dan penyebab kecelakaan. Pada durasi transaksi, inspeksi aset, serta SPM/SLA periode dan antarperiode, seluruh jawaban memperoleh PASS pada keempat kombinasi.
+Analisis jawaban yang gagal memperlihatkan bahwa kelengkapan jawaban turut menentukan hasil evaluasi. Nilai yang tercantum pada jawaban T3-C1 yang gagal maupun pada satu jawaban T7-C2 sebenarnya sesuai dengan *expected result*, tetapi jawaban tersebut tetap dinilai FAIL karena rincian golongan kendaraan pada T3-C1 dan evaluasi indikator pada T7-C2 tidak lengkap. Di luar masalah kelengkapan, kesalahan juga terlihat pada perhitungan dan perbandingan nilai. Sebagai contoh, pada T5-C1, agen tetap memasukkan insiden dengan `is_accident = false` ke dalam perhitungan penyebab kecelakaan meskipun insiden tersebut seharusnya dikecualikan, sehingga `total_cause_assignments` pada jawaban menjadi 7, padahal nilainya pada *expected result* adalah 5. Contoh lain muncul pada T7-C1 ketika agen membandingkan rata-rata durasi yang sudah dibulatkan terhadap batas indikator, sehingga gardu dengan rata-rata durasi di atas batas dinyatakan memenuhi SPM/SLA.
 
-Kelengkapan jawaban ikut menentukan hasil evaluasi. Nilai yang dicantumkan dalam jawaban T3-C1 yang gagal dan satu jawaban T7-C2 sesuai dengan *expected result*. Jawaban tersebut dinilai FAIL karena rincian golongan kendaraan pada T3-C1 dan evaluasi indikator pada T7-C2 tidak lengkap.
+Ketersediaan konteks bisnis juga tampak dari kestabilan hasil pada tiap pengulangan. Dengan konteks bisnis, kedua model konsisten mencapai 15/15 PASS di setiap pengulangan sehingga seluruh 15 kasus selalu berstatus PASS. Tanpa konteks bisnis, Muse Spark 1.3 meraih 14/15, 13/15, dan 14/15 PASS, sedangkan DeepSeek v4 Flash mendapat 13/15 PASS pada setiap pengulangan. Meski jumlah PASS DeepSeek v4 Flash tanpa konteks bisnis tetap 13/15 di tiap pengulangan, kasus yang gagal tidak sepenuhnya sama: T3-C1 selalu berstatus FAIL pada ketiga pengulangan, sementara satu kegagalan lainnya berganti dari T7-C2 pada pengulangan pertama dan pengulangan ketiga menjadi T7-C1 pada pengulangan kedua. Rekapitulasi hasil per kasus dan per pengulangan disajikan pada Tabel L1.2 dan Tabel L1.3 di Lampiran 1. Dilihat dari kestabilan statusnya tanpa konteks bisnis, Muse Spark 1.3 memiliki 12 kasus yang selalu PASS, tiga kasus berpindah status antara PASS dan FAIL, serta nol kasus yang selalu FAIL, sedangkan DeepSeek v4 Flash memiliki 12 kasus selalu PASS, dua kasus berstatus berubah, dan satu kasus selalu FAIL.
 
-Pada contoh T5-C1, agen memasukkan insiden dengan is_accident = false ke dalam perhitungan penyebab kecelakaan, padahal insiden tersebut seharusnya dikecualikan. Akibatnya, nilai total_cause_assignments pada jawaban menjadi 7, sedangkan nilai pada *expected result* adalah 5. Pada contoh T7-C1, agen membandingkan rata-rata durasi yang sudah dibulatkan dengan batas indikator, sehingga gardu dengan rata-rata durasi di atas batas dinyatakan memenuhi SPM/SLA.
-
-Dengan konteks bisnis, kedua model memperoleh 15/15 PASS pada setiap pengulangan. Tanpa konteks bisnis, Muse Spark 1.3 memperoleh 14/15, 13/15, dan 14/15 PASS, sedangkan DeepSeek v4 Flash memperoleh 13/15 PASS pada masing-masing pengulangan.
-
-Pada DeepSeek v4 Flash tanpa konteks bisnis, jumlah PASS tetap 13/15 pada setiap pengulangan. T3-C1 memperoleh FAIL pada ketiga pengulangan, sedangkan satu kasus lain yang gagal berganti menurut pengulangannya. T7-C2 memperoleh FAIL pada pengulangan pertama dan ketiga, sedangkan T7-C1 memperoleh FAIL pada pengulangan kedua. Rekap hasil per kasus dan pengulangan disajikan pada Tabel L1.2 dan Tabel L1.3 dalam Lampiran 1.
-
-Tanpa konteks bisnis, Muse Spark 1.3 selalu memperoleh PASS pada 12 kasus, memiliki status yang berubah antara PASS dan FAIL pada tiga kasus, dan tidak memiliki kasus yang selalu FAIL. Pada DeepSeek v4 Flash, 12 kasus selalu PASS, dua kasus memiliki status yang berubah, dan satu kasus selalu FAIL. Dengan konteks bisnis, seluruh 15 kasus selalu PASS pada kedua model.
-
-Hasil pengujian ini terbatas pada 15 kasus dengan tiga pengulangan pada setiap kombinasi. Tujuh dokumen konteks bisnis diuji bersama, sehingga perbedaan hasil belum dapat dikaitkan dengan satu dokumen tertentu. Penilaian PASS menunjukkan bahwa jawaban sesuai dengan *expected result*. Apakah jawaban tersebut membantu pengguna mengambil keputusan operasional belum dievaluasi.
+Hasil pengujian ini terbatas pada 15 kasus dengan tiga pengulangan untuk setiap kombinasi. Karena tujuh dokumen konteks bisnis diuji secara bersamaan, perbedaan hasil yang muncul belum dapat dikaitkan pada satu dokumen tertentu. Selain itu, penilaian PASS hanya menunjukkan kesesuaian jawaban terhadap *expected result*, sedangkan apakah jawaban tersebut membantu pengguna mengambil keputusan operasional belum dievaluasi.
 
 # BAB V PENUTUP
 
-Bab ini berisi kesimpulan dari evaluasi kemampuan *Agentic Business Intelligence* dengan HKA TROM sebagai studi kasus. Pembahasan mencakup ketepatan jawaban Muse Spark 1.3 dan DeepSeek v4 Flash pada pengujian dengan dan tanpa konteks bisnis, serta saran untuk penelitian selanjutnya.
+Bab ini memuat kesimpulan dari evaluasi kemampuan *Agentic Business Intelligence* dengan HKA TROM sebagai studi kasus. Pembahasan mencakup ketepatan jawaban Muse Spark 1.3 dan DeepSeek v4 Flash pada pengujian dengan dan tanpa konteks bisnis, disertai saran untuk penelitian selanjutnya.
 
 ## 5.1. Kesimpulan
 
-Pada pengujian dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing memperoleh 45/45 PASS atau 100,00% dalam menjawab kasus analisis operasional HKA TROM. Tanpa konteks bisnis, Muse Spark 1.3 memperoleh 41/45 PASS atau 91,11%, sedangkan DeepSeek v4 Flash memperoleh 39/45 PASS atau 86,67%. Tingkat keberhasilan pada pengujian dengan konteks bisnis lebih tinggi sebesar 8,89 poin persentase untuk Muse Spark 1.3 dan 13,33 poin persentase untuk DeepSeek v4 Flash.
+Pada pengujian dengan konteks bisnis, Muse Spark 1.3 dan DeepSeek v4 Flash masing-masing mencapai 45/45 PASS (100,00%) dalam menjawab kasus analisis operasional HKA TROM. Pada pengujian tanpa konteks bisnis, Muse Spark 1.3 mencatat 41/45 PASS (91,11%), sedangkan DeepSeek v4 Flash mencatat 39/45 PASS (86,67%). Tingkat keberhasilan dengan konteks bisnis lebih tinggi sebesar 8,89 poin persentase pada Muse Spark 1.3 dan 13,33 poin persentase pada DeepSeek v4 Flash.
 
-Dalam pengujian tanpa konteks bisnis, Muse Spark 1.3 memperoleh dua PASS lebih banyak daripada DeepSeek v4 Flash. Muse Spark 1.3 menghasilkan lebih banyak PASS pada volume lalu lintas dan LHR serta SPM/SLA per laporan, sementara DeepSeek v4 Flash menghasilkan lebih banyak PASS pada insiden dan penyebab kecelakaan. Untuk durasi transaksi, inspeksi aset, serta SPM/SLA periode dan antarperiode, seluruh jawaban memperoleh PASS pada kedua model, baik dengan ataupun tanpa konteks bisnis.
+Pada pengujian tanpa konteks bisnis, Muse Spark 1.3 unggul dua PASS dibandingkan DeepSeek v4 Flash. Muse Spark 1.3 menghasilkan lebih banyak PASS pada volume lalu lintas dan LHR serta SPM/SLA per laporan, sedangkan DeepSeek v4 Flash menghasilkan lebih banyak PASS pada insiden dan penyebab kecelakaan. Adapun pada durasi transaksi, inspeksi aset, serta SPM/SLA periode dan antarperiode, seluruh jawaban kedua model mencapai PASS pada kondisi dengan dan tanpa konteks bisnis.
 
-Sepuluh jawaban FAIL seluruhnya berasal dari pengujian tanpa konteks bisnis. Pada T3-C1, empat jawaban tidak mencantumkan Gol. 5. Pada dua jawaban T5-C1, frekuensi Kelalaian Pengemudi terlalu besar dan terdapat kategori Kondisi Jalan yang tidak ada dalam *expected result*, sedangkan frekuensi Mengantuk tetap sesuai. Ketidaksesuaian pada T7-C1 dan T7-C2 mencakup tiga jawaban dengan status SPM/SLA yang salah, serta satu jawaban T7-C2 yang hanya berisi empat dari 20 hasil evaluasi yang diminta.
+Seluruh 10 jawaban FAIL berasal dari pengujian tanpa konteks bisnis. Pada T3-C1, empat jawaban tidak menyertakan Gol. 5. Pada dua jawaban T5-C1, frekuensi Kelalaian Pengemudi terlalu besar dan muncul kategori tambahan Kondisi Jalan yang tidak terdapat pada *expected result*, sedangkan frekuensi Mengantuk tetap sesuai. Ketidaksesuaian pada T7-C1 dan T7-C2 meliputi tiga jawaban dengan status SPM/SLA yang keliru serta satu jawaban T7-C2 yang hanya memuat empat dari 20 hasil evaluasi yang diminta.
 
-Seluruh 15 kasus memperoleh 3/3 PASS pada kedua model ketika konteks bisnis tersedia. Tanpa konteks bisnis, masing-masing model memperoleh 3/3 PASS pada 12 kasus. Pada Muse Spark 1.3, T3-C1 dan T7-C2 masing-masing memperoleh 2/3 PASS, sedangkan T5-C1 memperoleh 1/3 PASS. Ketiga kasus ini memiliki status yang berubah antara pengulangan. Pada DeepSeek v4 Flash, T3-C1 selalu gagal dengan 0/3 PASS, sedangkan T7-C1 memperoleh 2/3 PASS dan T7-C2 memperoleh 1/3 PASS. Jadi, kedua model sama-sama belum mencapai 3/3 PASS pada T3-C1 dan T7-C2. Satu kasus lain yang belum mencapai 3/3 PASS adalah T5-C1 pada Muse Spark 1.3 dan T7-C1 pada DeepSeek v4 Flash.
+Ketika konteks bisnis tersedia, seluruh 15 kasus mencapai 3/3 PASS pada kedua model. Tanpa konteks bisnis, masing-masing model mencapai 3/3 PASS pada 12 kasus. Pada Muse Spark 1.3 tanpa konteks bisnis, T3-C1 dan T7-C2 masing-masing mencatat 2/3 PASS, sedangkan T5-C1 mencatat 1/3 PASS, dengan status ketiga kasus tersebut berubah pada pengulangan yang berbeda. Pada DeepSeek v4 Flash tanpa konteks bisnis, T3-C1 selalu gagal dengan hasil 0/3 PASS, sedangkan T7-C1 mencapai 2/3 PASS dan T7-C2 mencapai 1/3 PASS. Kedua model belum mencapai 3/3 PASS pada T3-C1 dan T7-C2, sementara satu kasus lain yang belum mencapai 3/3 PASS adalah T5-C1 pada Muse Spark 1.3 dan T7-C1 pada DeepSeek v4 Flash.
 
 Penilaian dilakukan terhadap struktur dan nilai jawaban akhir berdasarkan *expected result*. Kesimpulan ini terbatas pada 15 kasus yang masing-masing dijalankan tiga kali untuk setiap model dan kondisi pengujian.
 
 ## 5.2. Saran
 
-Pengujian *Agentic Business Intelligence* selanjutnya sebaiknya mencakup data dari bidang bisnis lain dan tugas analisis yang lebih bervariasi. Evaluasi dapat menilai secara terpisah ketepatan pemilihan data, kelengkapan jawaban (jumlah rincian yang diminta, tetapi tidak dijawab), dan juga penerapan aturan bisnis, sehingga kekurangan tersebut dapat diketahui selain dari status PASS atau FAIL. Pengaruh konteks bisnis dapat dianalisis dengan membandingkan adanya konteks bisnis secara lengkap dan juga variasi yang tidak memberi akses suatu dokumen, atau menggunakan tingkat detail berbeda-beda untuk masing-masing konteks. Jumlah pengulangan dapat ditambah untuk melihat lebih jauh konsistensi hasil PASS atau FAIL pada setiap kasus. Evaluasi juga dapat menggunakan jawaban dalam bahasa alami seperti yang diterima pengguna saat meminta analisis kepada agen. Analis dan pengguna bisnis dapat menilai jawaban tersebut menggunakan rubrik yang mencakup ketepatan hasil, kejelasan penjelasan, dan kegunaannya dalam pekerjaan mereka. Pertanyaan yang diuji dapat disusun dari kebutuhan analisis pengguna.
+Pengujian *Agentic Business Intelligence* selanjutnya sebaiknya mencakup data dari domain bisnis lain serta tugas analisis yang lebih beragam. Evaluasi dapat menilai secara terpisah ketepatan pemilihan data, kelengkapan jawaban berdasarkan jumlah rincian yang diminta tetapi tidak terjawab, dan penerapan aturan bisnis agar jenis kekurangan tersebut dapat diidentifikasi di luar status PASS atau FAIL.
+
+Pengaruh konteks bisnis dapat dianalisis dengan membandingkan konteks bisnis yang lengkap terhadap variasi yang menghilangkan akses ke suatu dokumen, atau variasi dengan tingkat rincian yang berbeda untuk tiap konteks bisnis. Selain itu, jumlah pengulangan dapat ditingkatkan untuk memeriksa lebih jauh konsistensi hasil PASS atau FAIL pada setiap kasus.
+
+Evaluasi juga dapat menggunakan jawaban dalam bahasa alami sebagaimana yang diterima pengguna saat mengajukan pertanyaan analisis kepada agen. Analis dan pengguna bisnis dapat menilai jawaban tersebut dengan rubrik yang mencakup ketepatan hasil, kejelasan penjelasan, dan kegunaannya dalam pekerjaan mereka, dengan pertanyaan uji yang dapat disusun dari kebutuhan analisis pengguna.
 
 # DAFTAR PUSTAKA
 

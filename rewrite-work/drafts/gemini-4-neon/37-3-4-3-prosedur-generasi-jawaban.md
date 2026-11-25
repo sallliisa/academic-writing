@@ -1,0 +1,3 @@
+### 3.4.3. Prosedur Generasi Jawaban
+
+Pada τ-bench, pengulangan tugas digunakan untuk memeriksa konsistensi keberhasilan agen dengan menjalankan setiap tugas minimal tiga kali pada evaluasi utamanya (Yao dkk., 2025). Mengikuti praktik tersebut, setiap kasus pada penelitian ini dijalankan sebanyak tiga kali untuk masing-masing model, baik dengan maupun tanpa konteks bisnis. Pada tiap pengulangan, agen menerima prompt dalam percakapan baru, membaca data melalui tool, lalu menghitung jawaban sesuai yang diminta. Ketiga jawaban akhir yang dihasilkan kemudian dibandingkan terhadap expected result yang sama untuk kasus tersebut.

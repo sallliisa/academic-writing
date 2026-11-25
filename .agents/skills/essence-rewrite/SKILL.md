@@ -65,3 +65,7 @@ Use after Realize (or before comparing candidate runs) to prove factual fidelity
 3. **Read the overlap diagnostic accurately.** `verify` prints 3-gram Jaccard and ROUGE-L against `source_slices/` only to catch verbatim copying. Treat very high overlap (`J3 > 0.65`) as a leak warning; never chase artificially low overlap, which encourages awkward synonym-swapping.
 
 **Done when:** `essence_tool.py verify` and `prose_lint.py` exit `0` with zero hard errors and every semantic audit finding is resolved or explicitly accepted by the user.
+
+## Optional: Un-sequenced mode (radical rewrite)
+
+Skip this section on normal runs. Only when the user explicitly asks for a **radical**, **un-sequenced**, or **restructured** rewrite of a subsection or chapter, also load [unsequenced-mode.md](references/unsequenced-mode.md) during Extract, Realize, and Verify. Normal runs never load it and keep the standard ordered flow above unchanged.

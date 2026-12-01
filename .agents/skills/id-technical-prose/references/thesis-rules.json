@@ -54,6 +54,16 @@
       "id": "thesis-antar-periode-split",
       "pattern": "\\bantar periode\\b",
       "message": "Per KBBI/EYD V, 'antarperiode' is written closed (no space)."
+    },
+    {
+      "id": "thesis-ketepatan-pemilihan-data",
+      "pattern": "\\bketepatan\\s+pemilihan\\s+data\\b",
+      "message": "Stiff nominalization; use simpler phrasing like 'kesesuaian data yang diambil'."
+    },
+    {
+      "id": "thesis-penerapan-aturan-bisnis",
+      "pattern": "\\bpenerapan\\s+aturan\\s+bisnis\\b",
+      "message": "Can be confused with the business-context condition; name the concrete check, e.g. 'kesesuaian perhitungan dan penentuan status'."
     }
   ]
 }

@@ -33,6 +33,7 @@ UNIVERSAL_ERRORS = [
     ("calque-antarpengulangan", r"\bantarpengulangan\b", "Awkward compound: rephrase as 'pada tiga pengulangan' or 'antara pengulangan'."),
     ("jargon-rerata-makro", r"\brerata makro\b", "Overly technical: explain the average across task types plainly."),
     ("jargon-faktorial-penuh", r"\brancangan faktorial penuh\b", "Overly technical: state the combinations tested directly."),
+    ("jargon-poin-persentase", r"\bpoin\s+persentase\b", "Overly fussy: use the simpler term 'persen'."),
     (
         "abstract-stage-agent",
         r"\bTahap\s+(?:pertama|kedua|ketiga|keempat|kelima|terakhir)\s+"
@@ -53,6 +54,11 @@ UNIVERSAL_WARNINGS = [
     ("warn-hubungan-data", r"\bhubungan data\b", "Check whether 'relasi tabel' is clearer than 'hubungan data'."),
     ("warn-permintaan-analisis", r"\bpermintaan analisis\b", "Check whether 'pertanyaan' or 'prompt' reads more naturally."),
     ("warn-not-x-but-y", r"\bbukan\s+[^.,;\n]{1,60}\bmelainkan\b|\bbukan\s+pada\b", "Possible 'not X, but Y' AI contrast pattern; verify the contrast earns its place."),
+    ("warn-dimensi", r"\bdimensi\s+(?:penilaian|evaluasi|analisis)\b", "Pretentious wrapper noun; use a direct verb like 'menilai secara terpisah'."),
+    ("warn-sumber-kegagalan", r"\bsumber\s+kegagalan\b", "AI-sounding phrase; use plain Indonesian like 'letak kesalahannya' or 'bagian yang salah'."),
+    ("warn-pertanyaan-ini-gloss", r"\bPertanyaan\s+ini\s+(?:melihat|menelaah|memeriksa|mengkaji|mengevaluasi)\b", "Possible trailing meta-explanation on a research question; let the question stand on its own."),
+    ("warn-noun-stack-calque", r"\b(?:agen\s+data|batas\s+aturan\s+bisnis)\b", "Possible English noun-stack calque; unpack with a preposition or concrete noun (e.g. 'agen', 'batas indikator')."),
+    ("warn-citation-ampersand", r"\([A-Z][^()\n]{1,50}\s&\s[^()\n]{1,50},\s*\d{4}[a-z]?\)", "Use Indonesian 'dan' instead of '&' in in-text citations (reserve '&' for Daftar Pustaka)."),
 ]
 
 
